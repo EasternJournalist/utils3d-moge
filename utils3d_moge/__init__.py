@@ -1,7 +1,7 @@
 """
 A collection of useful functions for 3D computer vision and graphics researchers in Python.
-- Use `utils3d.{function}` to call the function automatically selecting the backend based on the input type (Numpy ndarray or Pytorch tensor).
-- Use `utils3d.{np/pt}.{function}` to specifically call the Numpy or Pytorch version.
+- Use `utils3d_moge.{function}` to call the function automatically selecting the backend based on the input type (Numpy ndarray or Pytorch tensor).
+- Use `utils3d_moge.{np/pt}.{function}` to specifically call the Numpy or Pytorch version.
 """
 import importlib
 from typing import TYPE_CHECKING

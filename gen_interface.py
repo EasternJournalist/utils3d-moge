@@ -9,7 +9,7 @@ import functools
 from pathlib import Path
 import shutil
 
-from utils3d.helpers import suppress_traceback
+from utils3d_moge.helpers import suppress_traceback
 
 
 def _contains_tensor(obj):
@@ -25,11 +25,11 @@ def _contains_tensor(obj):
 def _call_based_on_args(fname, args, kwargs):
     if 'torch' in sys.modules:
         if any(_contains_tensor(arg) for arg in args) or any(_contains_tensor(v) for v in kwargs.values()):
-            fn = getattr(utils3d.torch, fname, None)
+            fn = getattr(utils3d_moge.torch, fname, None)
             if fn is None:
                 raise NotImplementedError(f"Function {fname} has no torch implementation.")
             return fn(*args, **kwargs)
-    fn = getattr(utils3d.numpy, fname, None)
+    fn = getattr(utils3d_moge.numpy, fname, None)
     if fn is None:
         raise NotImplementedError(f"Function {fname} has no numpy implementation.") 
     return fn(*args, **kwargs)
@@ -49,9 +49,9 @@ def get_signature(fn):
 
 
 if __name__ == "__main__":
-    import utils3d.numpy, utils3d.torch
-    numpy_impl = utils3d.numpy
-    torch_impl = utils3d.torch
+    import utils3d_moge.numpy, utils3d_moge.torch
+    numpy_impl = utils3d_moge.numpy
+    torch_impl = utils3d_moge.torch
     numpy_funcs = {name: getattr(numpy_impl, name, None) for name in numpy_impl.__all__}
     torch_funcs = {name: getattr(torch_impl, name, None) for name in torch_impl.__all__}
     for name, fn in numpy_funcs.items():
@@ -65,11 +65,11 @@ if __name__ == "__main__":
 
     all = {**numpy_funcs, **torch_funcs}
 
-    if Path("utils3d/interface").exists():
-        shutil.rmtree("utils3d/interface")
-    Path("utils3d/interface").mkdir(exist_ok=True)
+    if Path("utils3d_moge/interface").exists():
+        shutil.rmtree("utils3d_moge/interface")
+    Path("utils3d_moge/interface").mkdir(exist_ok=True)
 
-    with open("utils3d/interface/__init__.pyi", "w", encoding="utf-8") as f:
+    with open("utils3d_moge/interface/__init__.pyi", "w", encoding="utf-8") as f:
         f.write(inspect.cleandoc(
             f"""
             # Auto-generated interface file
@@ -80,7 +80,7 @@ if __name__ == "__main__":
             import nvdiffrast.torch
             import numbers
             from . import numpy, torch
-            import utils3d.numpy, utils3d.torch
+            import utils3d_moge.numpy, utils3d_moge.torch
             """
         ))
         f.write("\n\n")
@@ -95,13 +95,13 @@ if __name__ == "__main__":
             f.write(f"    \"\"\"{doc}\"\"\"\n" if doc else "")
             f.write(f"    {fn.__module__}.{fn.__qualname__}\n\n")
 
-    with open("utils3d/interface/__init__.py", "w", encoding="utf-8") as f:
+    with open("utils3d_moge/interface/__init__.py", "w", encoding="utf-8") as f:
         f.write(inspect.cleandoc(
             f"""
             # Auto-generated implementation redirecting to numpy/torch implementations
             import sys
             from typing import TYPE_CHECKING
-            import utils3d
+            import utils3d_moge
             from ..helpers import suppress_traceback
             """
         ))
@@ -115,6 +115,6 @@ if __name__ == "__main__":
             f.write(f'@suppress_traceback\n')
             f.write(f"def {fname}(*args, **kwargs):\n")
             f.write(f"    if TYPE_CHECKING:  # redirected to:\n")
-            f.write(f"        {'utils3d.numpy.' + fname if fname in numpy_funcs else 'None'}, {'utils3d.torch.'+ fname if fname in torch_funcs else 'None'}\n")
+            f.write(f"        {'utils3d_moge.numpy.' + fname if fname in numpy_funcs else 'None'}, {'utils3d_moge.torch.'+ fname if fname in torch_funcs else 'None'}\n")
             f.write(f"    return _call_based_on_args('{fname}', args, kwargs)\n\n")
             

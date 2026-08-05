@@ -479,7 +479,7 @@ def read_ply(file: Union[str, os.PathLike, IO]) -> Dict[str, Dict[str, Union[nda
 
     Tested on a few binary PLY files:
 
-    | Content Type   |  `utils3d` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
+    | Content Type   |  `utils3d_moge` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
     |-----------  |------------| -------- |-----------|-----------| ---------|
     | Point Cloud (V=921,600) | 26.3 ms | 132.8 ms | 36.8 ms | 23.1 ms | 25.8 ms |
     | Triangle Mesh (V=425,949, F=841,148) | 17.4 ms | 144.8 ms | 341.9 ms | 2655.5 ms | 366.8 ms |
@@ -690,7 +690,7 @@ def write_ply(file: Union[str, os.PathLike, IO], data: Dict[str, Dict[str, Union
     Performance
     -------
     
-    | Content Type   |  `utils3d` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
+    | Content Type   |  `utils3d_moge` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
     |-----------  |------------| -------- |-----------|-----------|---------|
     | Point Cloud (V=921,600)| 45.1 ms | 175.1 ms | 47.7 ms | 9.2 ms | 43.9 ms |
     | Triangle Mesh (V=425,949, F=841,148) | 38.3 ms | 137.9 ms | 41.3 ms | 2063.1 ms | 46.9 ms |

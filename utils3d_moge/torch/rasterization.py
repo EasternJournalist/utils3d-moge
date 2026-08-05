@@ -8,7 +8,7 @@ import torch.nn.functional as F
 try:
     import nvdiffrast.torch as dr
 except ImportError:
-    raise ImportError("nvdiffrast is not installed. Please install nvdiffrast to use the rasterization functions of utils3d.")
+    raise ImportError("nvdiffrast is not installed. Please install nvdiffrast to use the rasterization functions of utils3d_moge.")
 
 from .transforms import extrinsics_to_view, intrinsics_to_perspective
 from .utils import safe_inv
@@ -91,7 +91,7 @@ def rasterize_triangles(
         return_depth (bool, optional): whether to return depth map. Defaults to False.
         return_interpolation (bool, optional): whether to return triangle interpolation maps. Defaults to False.
         antialiasing (Union[bool, List[int]], optional): whether to perform antialiasing. Defaults to True. If a list of indices is provided, only those channels will be antialiased.
-        ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d.pt.RastContext().
+        ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d_moge.pt.RastContext().
 
     Returns
     ----
@@ -227,7 +227,7 @@ def rasterize_triangles_peeling(
         return_depth (bool, optional): whether to return depth map. Defaults to False.
         return_interpolation (bool, optional): whether to return triangle interpolation maps. Defaults to False.
         antialiasing (Union[bool, List[int]], optional): whether to perform antialiasing. Defaults to True. If a list of indices is provided, only those channels will be antialiased.
-        ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d.pt.RastContext().
+        ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d_moge.pt.RastContext().
 
     Returns
     ----

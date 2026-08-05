@@ -8,7 +8,7 @@ import sys
 import functools
 from pathlib import Path
 
-from utils3d.helpers import suppress_traceback
+from utils3d_moge.helpers import suppress_traceback
 
 
 def get_simple_signature(func):
@@ -51,9 +51,9 @@ def collapse_long_text(text):
     return text
 
 if __name__ == "__main__":
-    import utils3d.numpy, utils3d.torch
-    numpy_impl = utils3d.numpy
-    torch_impl = utils3d.torch
+    import utils3d_moge.numpy, utils3d_moge.torch
+    numpy_impl = utils3d_moge.numpy
+    torch_impl = utils3d_moge.torch
 
     modules = {
         "transforms": "Camera & Projection & Coordinate Transforms",
@@ -72,10 +72,10 @@ if __name__ == "__main__":
             f.write(f"### {module_title}\n\n")
             f.write("| Function | Numpy | Pytorch |\n")
             f.write("| ---- | ---- | ---- |\n")
-            numpy_funcs = {name: getattr(utils3d.numpy, name) for name in utils3d.numpy.module_members.get(module_name, [])}
-            torch_funcs = {name: getattr(utils3d.torch, name) for name in utils3d.torch.module_members.get(module_name, [])}
+            numpy_funcs = {name: getattr(utils3d_moge.numpy, name) for name in utils3d_moge.numpy.module_members.get(module_name, [])}
+            torch_funcs = {name: getattr(utils3d_moge.torch, name) for name in utils3d_moge.torch.module_members.get(module_name, [])}
             for fname in sorted(set(numpy_funcs) | set(torch_funcs)):
-                doc_column_function = f'`utils3d.{fname}`'
+                doc_column_function = f'`utils3d_moge.{fname}`'
                 doc_column_description = ""
                 if fname in numpy_funcs:
                     fn = numpy_funcs[fname]
@@ -83,7 +83,7 @@ if __name__ == "__main__":
                     signature = get_simple_signature(fn)
                     if fn.__doc__ is not None:
                         doc_column_description = get_description(fn)
-                    doc_column_numpy = f'[`utils3d.np.{signature}`]({filepath}#L{start_line})'
+                    doc_column_numpy = f'[`utils3d_moge.np.{signature}`]({filepath}#L{start_line})'
                 else:
                     doc_column_numpy = "-"
 
@@ -93,7 +93,7 @@ if __name__ == "__main__":
                     signature =  get_simple_signature(fn)
                     if not doc_column_description and fn.__doc__ is not None:
                         doc_column_description = get_description(fn)
-                    doc_column_torch = f'[`utils3d.pt.{signature}`]({filepath}#L{start_line})'
+                    doc_column_torch = f'[`utils3d_moge.pt.{signature}`]({filepath}#L{start_line})'
                 else:
                     doc_column_torch = "-"
 

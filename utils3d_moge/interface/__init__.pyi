@@ -6,7 +6,7 @@ import torch as torch_
 import nvdiffrast.torch
 import numbers
 from . import numpy, torch
-import utils3d.numpy, utils3d.torch
+import utils3d_moge.numpy, utils3d_moge.torch
 
 __all__ = ["sliding_window", 
 "pooling", 
@@ -216,7 +216,7 @@ This function is a wrapper of `numpy.lib.stride_tricks.sliding_window_view` with
 - (ndarray): Sliding window of the input array. 
     - If no padding, the output is a view of the input array with zero copy.
     - Otherwise, the output is no longer a view but a copy of the padded array."""
-    utils3d.numpy.utils.sliding_window
+    utils3d_moge.numpy.utils.sliding_window
 
 @overload
 def pooling(x: numpy_.ndarray, kernel_size: Union[int, Tuple[int, ...]], stride: Union[int, Tuple[int, ...], NoneType] = None, padding: Union[int, Tuple[int, int], Tuple[Tuple[int, int]], NoneType] = None, axis: Union[int, Tuple[int, ...], NoneType] = None, mode: Literal['min', 'max', 'sum', 'mean'] = 'max') -> numpy_.ndarray:
@@ -240,11 +240,11 @@ NOTE: NaNs will be ignored.
 
 ## Returns
     - (ndarray): Pooled array with the same number of dimensions as input array."""
-    utils3d.numpy.utils.pooling
+    utils3d_moge.numpy.utils.pooling
 
 @overload
 def max_pool_2d(x: numpy_.ndarray, kernel_size: Union[int, Tuple[int, int]], stride: Union[int, Tuple[int, int]], padding: Union[int, Tuple[int, int]], axis: Tuple[int, int] = (-2, -1)):
-    utils3d.numpy.utils.max_pool_2d
+    utils3d_moge.numpy.utils.max_pool_2d
 
 @overload
 def lookup(key: numpy_.ndarray, query: numpy_.ndarray) -> numpy_.ndarray:
@@ -262,7 +262,7 @@ Returns
 Notes
 ----
 `O((Q + K) * log(Q + K))` complexity, where `Q` is the number of queries and `K` is the number of keys."""
-    utils3d.numpy.utils.lookup
+    utils3d_moge.numpy.utils.lookup
 
 @overload
 def lookup_get(key: numpy_.ndarray, value: numpy_.ndarray, get_key: numpy_.ndarray, default_value: Union[numbers.Number, numpy_.ndarray] = 0) -> numpy_.ndarray:
@@ -276,7 +276,7 @@ def lookup_get(key: numpy_.ndarray, value: numpy_.ndarray, get_key: numpy_.ndarr
 
 ## Returns
     `get_value` (ndarray): shape `(..., *value_shape)`, result values corresponding to `get_key`"""
-    utils3d.numpy.utils.lookup_get
+    utils3d_moge.numpy.utils.lookup_get
 
 @overload
 def lookup_set(key: numpy_.ndarray, value: numpy_.ndarray, set_key: numpy_.ndarray, set_value: numpy_.ndarray, append: bool = False, inplace: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -293,7 +293,7 @@ def lookup_set(key: numpy_.ndarray, value: numpy_.ndarray, set_key: numpy_.ndarr
 ## Returns
 - `result_key` (ndarray): shape `(N_new, *value_shape)`. N_new = N + number of new keys added if append is True, else N.
 - `result_value (ndarray): shape `(N_new, *value_shape)` """
-    utils3d.numpy.utils.lookup_set
+    utils3d_moge.numpy.utils.lookup_set
 
 @overload
 def group(labels: numpy_.ndarray, data: Optional[numpy_.ndarray] = None) -> List[Tuple[numpy_.ndarray, numpy_.ndarray]]:
@@ -309,7 +309,7 @@ def group(labels: numpy_.ndarray, data: Optional[numpy_.ndarray] = None) -> List
     - `label` (ndarray): shape `(*label_dims,)` the label of the group.
     - `data_in_group` (ndarray): shape `(length_of_group, *data_dims)` the data points in the group.
     If `data` is None, `data_in_group` will be the indices of the data points in the original array."""
-    utils3d.numpy.utils.group
+    utils3d_moge.numpy.utils.group
 
 @overload
 def csr_matrix_from_dense_indices(indices: numpy_.ndarray, n_cols: int) -> 'csr_array':
@@ -321,7 +321,7 @@ def csr_matrix_from_dense_indices(indices: numpy_.ndarray, n_cols: int) -> 'csr_
 
 ## Returns
     Tensor: shape `(N, n_cols)` sparse CSR adjacency matrix"""
-    utils3d.numpy.utils.csr_matrix_from_dense_indices
+    utils3d_moge.numpy.utils.csr_matrix_from_dense_indices
 
 @overload
 def reverse_permutation(perm: numpy_.ndarray, axis: int = 0) -> numpy_.ndarray:
@@ -339,7 +339,7 @@ Returns
 Notes
 -----
 Equivalent to `np.argsort(perm, axis=axis)`, but more efficient."""
-    utils3d.numpy.utils.reverse_permutation
+    utils3d_moge.numpy.utils.reverse_permutation
 
 @overload
 def vector_outer(x: numpy_.ndarray, y: Optional[numpy_.ndarray] = None) -> numpy_.ndarray:
@@ -353,7 +353,7 @@ Parameters
 Returns
 ----
 - `outer` (ndarray): shape `(..., M, N)` outer product of `x` and `y`."""
-    utils3d.numpy.utils.vector_outer
+    utils3d_moge.numpy.utils.vector_outer
 
 @overload
 def perspective_from_fov(*, fov_x: Union[float, numpy_.ndarray, NoneType] = None, fov_y: Union[float, numpy_.ndarray, NoneType] = None, fov_min: Union[float, numpy_.ndarray, NoneType] = None, fov_max: Union[float, numpy_.ndarray, NoneType] = None, aspect_ratio: Union[float, numpy_.ndarray, NoneType] = None, near: Union[float, numpy_.ndarray, NoneType], far: Union[float, numpy_.ndarray, NoneType]) -> numpy_.ndarray:
@@ -361,7 +361,7 @@ def perspective_from_fov(*, fov_x: Union[float, numpy_.ndarray, NoneType] = None
 
 ## Returns
     (ndarray): [..., 4, 4] perspective matrix"""
-    utils3d.numpy.transforms.perspective_from_fov
+    utils3d_moge.numpy.transforms.perspective_from_fov
 
 @overload
 def perspective_from_window(left: Union[float, numpy_.ndarray], right: Union[float, numpy_.ndarray], bottom: Union[float, numpy_.ndarray], top: Union[float, numpy_.ndarray], near: Union[float, numpy_.ndarray], far: Union[float, numpy_.ndarray]) -> numpy_.ndarray:
@@ -369,7 +369,7 @@ def perspective_from_window(left: Union[float, numpy_.ndarray], right: Union[flo
 
 ## Returns
     (ndarray): [..., 4, 4] perspective matrix"""
-    utils3d.numpy.transforms.perspective_from_window
+    utils3d_moge.numpy.transforms.perspective_from_window
 
 @overload
 def intrinsics_from_fov(*, fov_x: Union[float, numpy_.ndarray, NoneType] = None, fov_y: Union[float, numpy_.ndarray, NoneType] = None, fov_max: Union[float, numpy_.ndarray, NoneType] = None, fov_min: Union[float, numpy_.ndarray, NoneType] = None, cx: Union[float, numpy_.ndarray] = 0.5, cy: Union[float, numpy_.ndarray] = 0.5, aspect_ratio: Union[float, numpy_.ndarray, NoneType] = None) -> numpy_.ndarray:
@@ -389,7 +389,7 @@ Parameters
 Returns
 ----
     (ndarray): [..., 3, 3] OpenCV intrinsics matrix"""
-    utils3d.numpy.transforms.intrinsics_from_fov
+    utils3d_moge.numpy.transforms.intrinsics_from_fov
 
 @overload
 def intrinsics_from_focal_center(fx: Union[float, numpy_.ndarray], fy: Union[float, numpy_.ndarray], cx: Union[float, numpy_.ndarray], cy: Union[float, numpy_.ndarray]) -> numpy_.ndarray:
@@ -397,19 +397,19 @@ def intrinsics_from_focal_center(fx: Union[float, numpy_.ndarray], fy: Union[flo
 
 ## Returns
     (ndarray): [..., 3, 3] OpenCV intrinsics matrix"""
-    utils3d.numpy.transforms.intrinsics_from_focal_center
+    utils3d_moge.numpy.transforms.intrinsics_from_focal_center
 
 @overload
 def fov_to_focal(fov: numpy_.ndarray):
-    utils3d.numpy.transforms.fov_to_focal
+    utils3d_moge.numpy.transforms.fov_to_focal
 
 @overload
 def focal_to_fov(focal: numpy_.ndarray):
-    utils3d.numpy.transforms.focal_to_fov
+    utils3d_moge.numpy.transforms.focal_to_fov
 
 @overload
 def intrinsics_to_fov(intrinsics: numpy_.ndarray) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
-    utils3d.numpy.transforms.intrinsics_to_fov
+    utils3d_moge.numpy.transforms.intrinsics_to_fov
 
 @overload
 def view_look_at(eye: numpy_.ndarray, look_at: numpy_.ndarray, up: numpy_.ndarray) -> numpy_.ndarray:
@@ -422,7 +422,7 @@ def view_look_at(eye: numpy_.ndarray, look_at: numpy_.ndarray, up: numpy_.ndarra
 
 ## Returns
     (ndarray): [..., 4, 4], view matrix"""
-    utils3d.numpy.transforms.view_look_at
+    utils3d_moge.numpy.transforms.view_look_at
 
 @overload
 def extrinsics_look_at(eye: numpy_.ndarray, look_at: numpy_.ndarray, up: numpy_.ndarray) -> numpy_.ndarray:
@@ -435,7 +435,7 @@ def extrinsics_look_at(eye: numpy_.ndarray, look_at: numpy_.ndarray, up: numpy_.
 
 ## Returns
     (ndarray): [..., 4, 4], extrinsics matrix"""
-    utils3d.numpy.transforms.extrinsics_look_at
+    utils3d_moge.numpy.transforms.extrinsics_look_at
 
 @overload
 def perspective_to_intrinsics(perspective: numpy_.ndarray) -> numpy_.ndarray:
@@ -446,14 +446,14 @@ def perspective_to_intrinsics(perspective: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     (ndarray): shape [..., 3, 3] OpenCV intrinsics"""
-    utils3d.numpy.transforms.perspective_to_intrinsics
+    utils3d_moge.numpy.transforms.perspective_to_intrinsics
 
 @overload
 def perspective_to_near_far(perspective: numpy_.ndarray) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
     """Get near and far planes from OpenGL perspective matrix
 
 ## Parameters"""
-    utils3d.numpy.transforms.perspective_to_near_far
+    utils3d_moge.numpy.transforms.perspective_to_near_far
 
 @overload
 def intrinsics_to_perspective(intrinsics: numpy_.ndarray, near: Union[float, numpy_.ndarray], far: Union[float, numpy_.ndarray]) -> numpy_.ndarray:
@@ -465,7 +465,7 @@ def intrinsics_to_perspective(intrinsics: numpy_.ndarray, near: Union[float, num
     far (float | ndarray): [...] far plane to clip
 ## Returns
     (ndarray): [..., 4, 4] OpenGL perspective matrix"""
-    utils3d.numpy.transforms.intrinsics_to_perspective
+    utils3d_moge.numpy.transforms.intrinsics_to_perspective
 
 @overload
 def extrinsics_to_view(extrinsics: numpy_.ndarray) -> numpy_.ndarray:
@@ -476,7 +476,7 @@ def extrinsics_to_view(extrinsics: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     (ndarray): [..., 4, 4] OpenGL view matrix"""
-    utils3d.numpy.transforms.extrinsics_to_view
+    utils3d_moge.numpy.transforms.extrinsics_to_view
 
 @overload
 def view_to_extrinsics(view: numpy_.ndarray) -> numpy_.ndarray:
@@ -487,7 +487,7 @@ def view_to_extrinsics(view: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     (ndarray): [..., 4, 4] OpenCV camera extrinsics matrix"""
-    utils3d.numpy.transforms.view_to_extrinsics
+    utils3d_moge.numpy.transforms.view_to_extrinsics
 
 @overload
 def normalize_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> numpy_.ndarray:
@@ -502,7 +502,7 @@ def normalize_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers.N
 
 ## Returns
     `(ndarray)`: `(..., 3, 3)` normalized camera intrinsics(s)"""
-    utils3d.numpy.transforms.normalize_intrinsics
+    utils3d_moge.numpy.transforms.normalize_intrinsics
 
 @overload
 def denormalize_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> numpy_.ndarray:
@@ -517,7 +517,7 @@ def denormalize_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers
 
 ## Returns
     `(ndarray)`: `(..., 3, 3)` denormalized camera intrinsics in pixel coordinates"""
-    utils3d.numpy.transforms.denormalize_intrinsics
+    utils3d_moge.numpy.transforms.denormalize_intrinsics
 
 @overload
 def crop_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], cropped_top: Union[numbers.Number, numpy_.ndarray], cropped_left: Union[numbers.Number, numpy_.ndarray], cropped_height: Union[numbers.Number, numpy_.ndarray], cropped_width: Union[numbers.Number, numpy_.ndarray]) -> numpy_.ndarray:
@@ -534,7 +534,7 @@ def crop_intrinsics(intrinsics: numpy_.ndarray, size: Union[Tuple[numbers.Number
 
 ## Returns
     (ndarray): (..., 3, 3) cropped camera intrinsics"""
-    utils3d.numpy.transforms.crop_intrinsics
+    utils3d_moge.numpy.transforms.crop_intrinsics
 
 @overload
 def pixel_to_uv(pixel: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> numpy_.ndarray:
@@ -549,7 +549,7 @@ def pixel_to_uv(pixel: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers
 
 ## Returns
     (ndarray): `(..., 2)` uv coordinrates"""
-    utils3d.numpy.transforms.pixel_to_uv
+    utils3d_moge.numpy.transforms.pixel_to_uv
 
 @overload
 def pixel_to_ndc(pixel: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> numpy_.ndarray:
@@ -564,7 +564,7 @@ def pixel_to_ndc(pixel: numpy_.ndarray, size: Union[Tuple[numbers.Number, number
 
 ## Returns
     (ndarray): `(..., 2)` ndc coordinrates, the range is (-1, 1)"""
-    utils3d.numpy.transforms.pixel_to_ndc
+    utils3d_moge.numpy.transforms.pixel_to_ndc
 
 @overload
 def uv_to_pixel(uv: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Number], numpy_.ndarray], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> numpy_.ndarray:
@@ -579,7 +579,7 @@ def uv_to_pixel(uv: numpy_.ndarray, size: Union[Tuple[numbers.Number, numbers.Nu
 
 ## Returns
     (ndarray): `(..., 2)` pixel coordinrates"""
-    utils3d.numpy.transforms.uv_to_pixel
+    utils3d_moge.numpy.transforms.uv_to_pixel
 
 @overload
 def depth_linear_to_buffer(depth: numpy_.ndarray, near: Union[float, numpy_.ndarray], far: Union[float, numpy_.ndarray]) -> numpy_.ndarray:
@@ -592,7 +592,7 @@ def depth_linear_to_buffer(depth: numpy_.ndarray, near: Union[float, numpy_.ndar
 
 ## Returns
     (ndarray): [..., 1] depth value in screen space, value ranging in [0, 1]"""
-    utils3d.numpy.transforms.depth_linear_to_buffer
+    utils3d_moge.numpy.transforms.depth_linear_to_buffer
 
 @overload
 def depth_buffer_to_linear(depth_buffer: numpy_.ndarray, near: Union[float, numpy_.ndarray], far: Union[float, numpy_.ndarray]) -> numpy_.ndarray:
@@ -605,7 +605,7 @@ def depth_buffer_to_linear(depth_buffer: numpy_.ndarray, near: Union[float, nump
 
 ## Returns
     (ndarray): [..., 1] linear depth"""
-    utils3d.numpy.transforms.depth_buffer_to_linear
+    utils3d_moge.numpy.transforms.depth_buffer_to_linear
 
 @overload
 def unproject_cv(uv: numpy_.ndarray, depth: numpy_.ndarray, intrinsics: numpy_.ndarray, extrinsics: numpy_.ndarray = None) -> numpy_.ndarray:
@@ -620,7 +620,7 @@ def unproject_cv(uv: numpy_.ndarray, depth: numpy_.ndarray, intrinsics: numpy_.n
 
 ## Returns
     points (ndarray): [..., N, 3] 3d points"""
-    utils3d.numpy.transforms.unproject_cv
+    utils3d_moge.numpy.transforms.unproject_cv
 
 @overload
 def unproject_gl(uv: numpy_.ndarray, depth: numpy_.ndarray, projection: numpy_.ndarray, view: Optional[numpy_.ndarray] = None) -> numpy_.ndarray:
@@ -635,7 +635,7 @@ def unproject_gl(uv: numpy_.ndarray, depth: numpy_.ndarray, projection: numpy_.n
     
 ## Returns
     points (ndarray): (..., N, 3) 3d points"""
-    utils3d.numpy.transforms.unproject_gl
+    utils3d_moge.numpy.transforms.unproject_gl
 
 @overload
 def project_cv(points: numpy_.ndarray, intrinsics: numpy_.ndarray, extrinsics: Optional[numpy_.ndarray] = None) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -650,7 +650,7 @@ def project_cv(points: numpy_.ndarray, intrinsics: numpy_.ndarray, extrinsics: O
     uv_coord (ndarray): [..., N, 2] uv coordinates, value ranging in [0, 1].
         The origin (0., 0.) is corresponding to the left & top
     linear_depth (ndarray): [..., N] linear depth"""
-    utils3d.numpy.transforms.project_cv
+    utils3d_moge.numpy.transforms.project_cv
 
 @overload
 def project_gl(points: numpy_.ndarray, projection: numpy_.ndarray, view: numpy_.ndarray = None) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -666,7 +666,7 @@ def project_gl(points: numpy_.ndarray, projection: numpy_.ndarray, view: numpy_.
     scr_coord (ndarray): [..., N, 2] OpenGL screen space XY coordinates, value ranging in [0, 1].
         The origin (0., 0.) is corresponding to the left & bottom
     linear_depth (ndarray): [..., N] linear depth"""
-    utils3d.numpy.transforms.project_gl
+    utils3d_moge.numpy.transforms.project_gl
 
 @overload
 def project(points: numpy_.ndarray, *, intrinsics: Optional[numpy_.ndarray] = None, extrinsics: Optional[numpy_.ndarray] = None, view: Optional[numpy_.ndarray] = None, projection: Optional[numpy_.ndarray] = None) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -690,7 +690,7 @@ def project(points: numpy_.ndarray, *, intrinsics: Optional[numpy_.ndarray] = No
 - `depth`: (..., N) linear depth values, where `depth > 0` is visible.
     - For OpenCV convention, it is the Z coordinate in camera space.
     - For OpenGL convention, it is the -Z coordinate in camera space."""
-    utils3d.numpy.transforms.project
+    utils3d_moge.numpy.transforms.project
 
 @overload
 def unproject(uv: numpy_.ndarray, depth: Optional[numpy_.ndarray], *, intrinsics: Optional[numpy_.ndarray] = None, extrinsics: Optional[numpy_.ndarray] = None, projection: Optional[numpy_.ndarray] = None, view: Optional[numpy_.ndarray] = None) -> numpy_.ndarray:
@@ -714,7 +714,7 @@ def unproject(uv: numpy_.ndarray, depth: Optional[numpy_.ndarray], *, intrinsics
 ## Returns
 
 - `points`: (..., N, 3) 3D world-space points"""
-    utils3d.numpy.transforms.unproject
+    utils3d_moge.numpy.transforms.unproject
 
 @overload
 def screen_coord_to_view_coord(screen_coord: numpy_.ndarray, projection: numpy_.ndarray) -> numpy_.ndarray:
@@ -727,7 +727,7 @@ def screen_coord_to_view_coord(screen_coord: numpy_.ndarray, projection: numpy_.
 
 ## Returns
     points (ndarray): [..., N, 3] 3d points in view space"""
-    utils3d.numpy.transforms.screen_coord_to_view_coord
+    utils3d_moge.numpy.transforms.screen_coord_to_view_coord
 
 @overload
 def quaternion_to_matrix(quaternion: numpy_.ndarray) -> numpy_.ndarray:
@@ -738,7 +738,7 @@ def quaternion_to_matrix(quaternion: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 3, 3), the rotation matrices corresponding to the given quaternions"""
-    utils3d.numpy.transforms.quaternion_to_matrix
+    utils3d_moge.numpy.transforms.quaternion_to_matrix
 
 @overload
 def quaternion_multiply(q1: numpy_.ndarray, q2: numpy_.ndarray) -> numpy_.ndarray:
@@ -752,7 +752,7 @@ Parameters
 Returns
 ----
     ndarray: shape (..., 4), the product of the two quaternions"""
-    utils3d.numpy.transforms.quaternion_multiply
+    utils3d_moge.numpy.transforms.quaternion_multiply
 
 @overload
 def quaternion_inverse(quaternion: numpy_.ndarray) -> numpy_.ndarray:
@@ -765,7 +765,7 @@ Parameters
 Returns
 ----
     ndarray: shape (..., 4)"""
-    utils3d.numpy.transforms.quaternion_inverse
+    utils3d_moge.numpy.transforms.quaternion_inverse
 
 @overload
 def quaternion_normalize(quaternion: numpy_.ndarray) -> numpy_.ndarray:
@@ -778,7 +778,7 @@ Parameters
 Returns
 ----
     ndarray: shape (..., 4), the normalized quaternions with unit length and positive w component"""
-    utils3d.numpy.transforms.quaternion_normalize
+    utils3d_moge.numpy.transforms.quaternion_normalize
 
 @overload
 def axis_angle_to_matrix(axis_angle: numpy_.ndarray) -> numpy_.ndarray:
@@ -789,7 +789,7 @@ def axis_angle_to_matrix(axis_angle: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 3, 3) The rotation matrices for the given axis-angle parameters"""
-    utils3d.numpy.transforms.axis_angle_to_matrix
+    utils3d_moge.numpy.transforms.axis_angle_to_matrix
 
 @overload
 def matrix_to_quaternion(rot_mat: numpy_.ndarray) -> numpy_.ndarray:
@@ -800,7 +800,7 @@ def matrix_to_quaternion(rot_mat: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 4), the quaternions corresponding to the given rotation matrices"""
-    utils3d.numpy.transforms.matrix_to_quaternion
+    utils3d_moge.numpy.transforms.matrix_to_quaternion
 
 @overload
 def extrinsics_to_essential(extrinsics: numpy_.ndarray):
@@ -811,7 +811,7 @@ def extrinsics_to_essential(extrinsics: numpy_.ndarray):
 
 ## Returns
     (np.ndaray): [..., 3, 3] essential matrix"""
-    utils3d.numpy.transforms.extrinsics_to_essential
+    utils3d_moge.numpy.transforms.extrinsics_to_essential
 
 @overload
 def axis_angle_to_quaternion(axis_angle: numpy_.ndarray) -> numpy_.ndarray:
@@ -822,7 +822,7 @@ def axis_angle_to_quaternion(axis_angle: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 4) The quaternions for the given axis-angle parameters"""
-    utils3d.numpy.transforms.axis_angle_to_quaternion
+    utils3d_moge.numpy.transforms.axis_angle_to_quaternion
 
 @overload
 def euler_axis_angle_rotation(axis: str, angle: numpy_.ndarray) -> numpy_.ndarray:
@@ -835,7 +835,7 @@ of which Euler angles describe, for each value of the angle given.
 
 ## Returns
     Rotation matrices as ndarray of shape (..., 3, 3)."""
-    utils3d.numpy.transforms.euler_axis_angle_rotation
+    utils3d_moge.numpy.transforms.euler_axis_angle_rotation
 
 @overload
 def euler_angles_to_matrix(euler_angles: numpy_.ndarray, convention: str = 'XYZ') -> numpy_.ndarray:
@@ -847,7 +847,7 @@ def euler_angles_to_matrix(euler_angles: numpy_.ndarray, convention: str = 'XYZ'
 
 ## Returns
     Rotation matrices as ndarray of shape (..., 3, 3)."""
-    utils3d.numpy.transforms.euler_angles_to_matrix
+    utils3d_moge.numpy.transforms.euler_angles_to_matrix
 
 @overload
 def matrix_to_axis_angle(rot_mat: numpy_.ndarray) -> numpy_.ndarray:
@@ -858,7 +858,7 @@ def matrix_to_axis_angle(rot_mat: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 3), the axis-angle vectors corresponding to the given rotation matrices"""
-    utils3d.numpy.transforms.matrix_to_axis_angle
+    utils3d_moge.numpy.transforms.matrix_to_axis_angle
 
 @overload
 def matrix_to_euler_angles(matrix: numpy_.ndarray, convention: str) -> numpy_.ndarray:
@@ -871,7 +871,7 @@ NOTE: The composition order eg. `XYZ` means `Rz * Ry * Rx` (like blender), inste
 
 ## Returns
     Euler angles in radians as ndarray of shape (..., 3), in the order of XYZ (like blender), instead of convention (like pytorch3d)"""
-    utils3d.numpy.transforms.matrix_to_euler_angles
+    utils3d_moge.numpy.transforms.matrix_to_euler_angles
 
 @overload
 def quaternion_to_axis_angle(quaternion: numpy_.ndarray) -> numpy_.ndarray:
@@ -882,17 +882,17 @@ def quaternion_to_axis_angle(quaternion: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: shape (..., 3), the axis-angle vectors corresponding to the given quaternions"""
-    utils3d.numpy.transforms.quaternion_to_axis_angle
+    utils3d_moge.numpy.transforms.quaternion_to_axis_angle
 
 @overload
 def skew_symmetric(v: numpy_.ndarray):
     """Skew symmetric matrix from a 3D vector"""
-    utils3d.numpy.transforms.skew_symmetric
+    utils3d_moge.numpy.transforms.skew_symmetric
 
 @overload
 def rotation_matrix_from_vectors(v1: numpy_.ndarray, v2: numpy_.ndarray):
     """Rotation matrix that rotates v1 to v2"""
-    utils3d.numpy.transforms.rotation_matrix_from_vectors
+    utils3d_moge.numpy.transforms.rotation_matrix_from_vectors
 
 @overload
 def ray_intersection(p1: numpy_.ndarray, d1: numpy_.ndarray, p2: numpy_.ndarray, d2: numpy_.ndarray):
@@ -907,7 +907,7 @@ If the rays are intersecting, the closest point is the intersection point.
 
 ## Returns
     (ndarray): (..., N) intersection point"""
-    utils3d.numpy.transforms.ray_intersection
+    utils3d_moge.numpy.transforms.ray_intersection
 
 @overload
 def make_affine_matrix(M: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
@@ -919,7 +919,7 @@ def make_affine_matrix(M: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: [..., D + 1, D + 1] affine transformation matrix"""
-    utils3d.numpy.transforms.make_affine_matrix
+    utils3d_moge.numpy.transforms.make_affine_matrix
 
 @overload
 def random_rotation_matrix(*size: int, dtype=numpy_.float32) -> numpy_.ndarray:
@@ -930,7 +930,7 @@ def random_rotation_matrix(*size: int, dtype=numpy_.float32) -> numpy_.ndarray:
 
 ## Returns
     ndarray: `(*size, 3, 3)` random rotation matrix."""
-    utils3d.numpy.transforms.random_rotation_matrix
+    utils3d_moge.numpy.transforms.random_rotation_matrix
 
 @overload
 def lerp(x1: numpy_.ndarray, x2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
@@ -943,7 +943,7 @@ def lerp(x1: numpy_.ndarray, x2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.nd
 
 ## Returns
     ndarray: [..., N, D] interpolated vector"""
-    utils3d.numpy.transforms.lerp
+    utils3d_moge.numpy.transforms.lerp
 
 @overload
 def slerp(v1: numpy_.ndarray, v2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
@@ -956,7 +956,7 @@ def slerp(v1: numpy_.ndarray, v2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.n
 
 ## Returns
     ndarray: `(..., N, D)` interpolated unit vector"""
-    utils3d.numpy.transforms.slerp
+    utils3d_moge.numpy.transforms.slerp
 
 @overload
 def slerp_rotation_matrix(R1: numpy_.ndarray, R2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
@@ -969,7 +969,7 @@ def slerp_rotation_matrix(R1: numpy_.ndarray, R2: numpy_.ndarray, t: numpy_.ndar
 
 ## Returns
     ndarray: [...,N, 3, 3] interpolated rotation matrix"""
-    utils3d.numpy.transforms.slerp_rotation_matrix
+    utils3d_moge.numpy.transforms.slerp_rotation_matrix
 
 @overload
 def interpolate_se3_matrix(T1: numpy_.ndarray, T2: numpy_.ndarray, t: numpy_.ndarray) -> numpy_.ndarray:
@@ -982,7 +982,7 @@ def interpolate_se3_matrix(T1: numpy_.ndarray, T2: numpy_.ndarray, t: numpy_.nda
 
 ## Returns
     ndarray: [..., N, 4, 4] interpolated SE(3) matrix"""
-    utils3d.numpy.transforms.interpolate_se3_matrix
+    utils3d_moge.numpy.transforms.interpolate_se3_matrix
 
 @overload
 def piecewise_lerp(x: numpy_.ndarray, t: numpy_.ndarray, s: numpy_.ndarray, extrapolation_mode: Literal['constant', 'linear'] = 'constant') -> numpy_.ndarray:
@@ -996,7 +996,7 @@ def piecewise_lerp(x: numpy_.ndarray, t: numpy_.ndarray, s: numpy_.ndarray, extr
 
 ## Returns
 - `y`: ndarray, shape (..., m, d): the interpolated values."""
-    utils3d.numpy.transforms.piecewise_lerp
+    utils3d_moge.numpy.transforms.piecewise_lerp
 
 @overload
 def piecewise_interpolate_se3_matrix(T: numpy_.ndarray, t: numpy_.ndarray, s: numpy_.ndarray, extrapolation_mode: Literal['constant', 'linear'] = 'constant') -> numpy_.ndarray:
@@ -1010,7 +1010,7 @@ def piecewise_interpolate_se3_matrix(T: numpy_.ndarray, t: numpy_.ndarray, s: nu
 
 ## Returns
 - `T_interp`: ndarray, shape (..., m, 4, 4): the interpolated SE(3) matrices."""
-    utils3d.numpy.transforms.piecewise_interpolate_se3_matrix
+    utils3d_moge.numpy.transforms.piecewise_interpolate_se3_matrix
 
 @overload
 def transform_points(x: numpy_.ndarray, *Ts: numpy_.ndarray) -> numpy_.ndarray:
@@ -1047,7 +1047,7 @@ It is like `(Tn @ ... @ T2 @ T1 @ x[:, None]).squeeze(0)`, but:
     ```
     y = transform(x_3, T1_4x4, T2_3x4, T3_3x4)
     ```"""
-    utils3d.numpy.transforms.transform_points
+    utils3d_moge.numpy.transforms.transform_points
 
 @overload
 def angle_between(v1: numpy_.ndarray, v2: numpy_.ndarray):
@@ -1060,11 +1060,11 @@ Better precision than using the arccos dot product directly.
 
 ## Returns
 `angle`: ndarray, shape (...): the angle between the two vectors."""
-    utils3d.numpy.transforms.angle_between
+    utils3d_moge.numpy.transforms.angle_between
 
 @overload
 def kabsch(cov: numpy_.ndarray) -> numpy_.ndarray:
-    utils3d.numpy.pose.kabsch
+    utils3d_moge.numpy.pose.kabsch
 
 @overload
 def umeyama(cov_yx: numpy_.ndarray, cov_xx: Optional[numpy_.ndarray] = None, cov_yy: Optional[numpy_.ndarray] = None, mean_x: Optional[numpy_.ndarray] = None, mean_y: Optional[numpy_.ndarray] = None) -> Tuple[numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]:
@@ -1095,7 +1095,7 @@ Returns
 - `s`: (...) scale factor. None if both cov_xx and cov_yy are None. 
 - `R`: (..., 3, 3) rotation matrix.
 - `t`: (..., 3) translation vector. None if mean_x or mean_y is None."""
-    utils3d.numpy.pose.umeyama
+    utils3d_moge.numpy.pose.umeyama
 
 @overload
 def affine_umeyama(cov_yx: numpy_.ndarray, cov_xx: numpy_.ndarray, cov_yy: numpy_.ndarray, mean_x: numpy_.ndarray, mean_y: numpy_.ndarray, lam: float = 0.01) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1125,7 +1125,7 @@ Returns
 ----
 - `A`: (..., 3, 3) affine transformation matrix.
 - `t`: (..., 3) translation vector."""
-    utils3d.numpy.pose.affine_umeyama
+    utils3d_moge.numpy.pose.affine_umeyama
 
 @overload
 def solve_pose(p: numpy_.ndarray, q: numpy_.ndarray, w: Optional[numpy_.ndarray] = None, sigma: Optional[numpy_.ndarray] = None, *, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01) -> numpy_.ndarray:
@@ -1149,7 +1149,7 @@ Parameters
 Returns
 ----
 - `pose`: (..., 4, 4) transformations matrix from p to q."""
-    utils3d.numpy.pose.solve_pose
+    utils3d_moge.numpy.pose.solve_pose
 
 @overload
 def solve_pose_ransac(p: numpy_.ndarray, q: numpy_.ndarray, w: Optional[numpy_.ndarray] = None, sigma: Optional[numpy_.ndarray] = None, *, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', threshold: Union[float, numpy_.ndarray] = 0.05, num_samples: int = 32, sample_size: Optional[int] = None, lam: float = 0.01, rng: Optional[numpy_.random._generator.Generator] = None) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1187,7 +1187,7 @@ Returns
 ----
 - `pose`: (..., 4, 4) transformations matrix from p to q.
 - `inliers`: (..., N) boolean mask of inliers w.r.t. the returned pose."""
-    utils3d.numpy.pose.solve_pose_ransac
+    utils3d_moge.numpy.pose.solve_pose_ransac
 
 @overload
 def segment_solve_pose(p: numpy_.ndarray, q: numpy_.ndarray, w: Optional[numpy_.ndarray] = None, sigma: Optional[numpy_.ndarray] = None, *, offsets: numpy_.ndarray, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01) -> numpy_.ndarray:
@@ -1211,7 +1211,7 @@ Parameters
 Returns
 ----
 - `pose`: (S, 4, 4) transformations matrix from p to q."""
-    utils3d.numpy.pose.segment_solve_pose
+    utils3d_moge.numpy.pose.segment_solve_pose
 
 @overload
 def solve_poses_sequential(trajectories: numpy_.ndarray, weights: Optional[numpy_.ndarray] = None, noise_scales: Optional[numpy_.ndarray] = None, *, accum: Optional[Tuple[numpy_.ndarray, ...]] = None, min_valid_size: int = 3, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01) -> Tuple[numpy_.ndarray, Tuple[numpy_.ndarray, ...], Tuple[numpy_.ndarray, numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]]:
@@ -1270,7 +1270,7 @@ for new_trajectories_chunk in data_stream:
     # `stats`, `canonical_points` and `err` are returned and updated every chunk.
 poses = np.concatenate(poses, axis=0)   # (T_all, 4, 4), poses over all frames
 valid = np.concatenate(valid, axis=0)   # (T_all,), poses' validity over all frames"""
-    utils3d.numpy.pose.solve_poses_sequential
+    utils3d_moge.numpy.pose.solve_poses_sequential
 
 @overload
 def segment_solve_poses_sequential(trajectories: numpy_.ndarray, weights: Optional[numpy_.ndarray] = None, offsets: numpy_.ndarray = None, noise_scales: Optional[numpy_.ndarray] = None, *, accum: Optional[Tuple[numpy_.ndarray, ...]] = None, min_valid_size: int = 3, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01) -> Tuple[numpy_.ndarray, Tuple[numpy_.ndarray, ...], Tuple[numpy_.ndarray, numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]]:
@@ -1313,7 +1313,7 @@ Returns
     - `accum_wx`: (N, 3) sum of weights * x
     - `accum_wxx`: (N, 3, 3) sum of weights * outer(x - mean_wx, x - mean_wx)
     - `accum_nnz`: (N,) number of non-zero weight accumulations"""
-    utils3d.numpy.pose.segment_solve_poses_sequential
+    utils3d_moge.numpy.pose.segment_solve_poses_sequential
 
 @overload
 def segment_roll(data: numpy_.ndarray, offsets: numpy_.ndarray, shift: int, axis: int = 0) -> numpy_.ndarray:
@@ -1329,7 +1329,7 @@ Parameters
 Returns
 -------
 - `data`: (ndarray) the rolled data, same shape as input."""
-    utils3d.numpy.segment_ops.segment_roll
+    utils3d_moge.numpy.segment_ops.segment_roll
 
 @overload
 def segment_take(data: numpy_.ndarray, offsets: numpy_.ndarray, taking: numpy_.ndarray, axis: int = 0) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1346,7 +1346,7 @@ Returns
 -------
 - `new_data`: (ndarray) the new segmented data.
 - `new_offsets`: (ndarray) shape `(K + 1,)` the offsets of the new segmented data. `K` is the number of taken segments."""
-    utils3d.numpy.segment_ops.segment_take
+    utils3d_moge.numpy.segment_ops.segment_take
 
 @overload
 def segment_argmax(data: numpy_.ndarray, offsets: numpy_.ndarray, axis: int = 0) -> numpy_.ndarray:
@@ -1365,7 +1365,7 @@ Returns
 Notes
 -----
 If there are multiple maximum values in a segment, the index of the first one is returned. If a segment is empty, -1 is returned."""
-    utils3d.numpy.segment_ops.segment_argmax
+    utils3d_moge.numpy.segment_ops.segment_argmax
 
 @overload
 def segment_argmin(data: numpy_.ndarray, offsets: numpy_.ndarray, axis: int = 0) -> numpy_.ndarray:
@@ -1384,7 +1384,7 @@ Returns
 Notes
 -----
 If there are multiple minimum values in a segment, the index of the first one is returned. If a segment is empty, -1 is returned."""
-    utils3d.numpy.segment_ops.segment_argmin
+    utils3d_moge.numpy.segment_ops.segment_argmin
 
 @overload
 def segment_concatenate(segments: Sequence[Tuple[numpy_.ndarray, numpy_.ndarray]], axis: int = 0) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1401,7 +1401,7 @@ Returns
 -------
 - `data`: (ndarray) shape `(..., sum(N_i), ...)` the concatenated data
 - `offsets`: (ndarray) shape `(M + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.numpy.segment_ops.segment_concatenate
+    utils3d_moge.numpy.segment_ops.segment_concatenate
 
 @overload
 def segment_concat(segments: Sequence[Tuple[numpy_.ndarray, numpy_.ndarray]], axis: int = 0) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1419,7 +1419,7 @@ Returns
 -------
 - `data`: (ndarray) shape `(N, *data_dims)` the concatenated data
 - `offsets`: (ndarray) shape `(M + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.numpy.segment_ops.segment_concat
+    utils3d_moge.numpy.segment_ops.segment_concat
 
 @overload
 def segment_chain(segments: Sequence[Tuple[numpy_.ndarray, numpy_.ndarray]], axis: int = 0) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1436,7 +1436,7 @@ Returns
 -------
 - `data`: (ndarray) shape `(..., sum(N_i), ...)` the chain-concatenated data
 - `offsets`: (ndarray) shape `(sum(M_i) + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.numpy.segment_ops.segment_chain
+    utils3d_moge.numpy.segment_ops.segment_chain
 
 @overload
 def group_as_segments(labels: numpy_.ndarray, data: Optional[numpy_.ndarray] = None, return_inverse: bool = False, return_group_ids: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]:
@@ -1457,7 +1457,7 @@ Assuming there are `M` difference labels:
 - `offsets`: `(ndarray)` shape `(M + 1,)`
 
 `rearranged_data[offsets[i]:offsets[i + 1]]` corresponding to the i-th segment whose label is `segment_labels[i]`"""
-    utils3d.numpy.segment_ops.group_as_segments
+    utils3d_moge.numpy.segment_ops.group_as_segments
 
 @overload
 def triangulate_mesh(faces: numpy_.ndarray, vertices: numpy_.ndarray = None, method: Literal['fan', 'strip', 'diagonal'] = 'fan', return_face_indices: bool = False) -> numpy_.ndarray:
@@ -1476,7 +1476,7 @@ def triangulate_mesh(faces: numpy_.ndarray, vertices: numpy_.ndarray = None, met
 
 ## Returns
     (ndarray): [L * (P - 2), 3] triangular faces"""
-    utils3d.numpy.mesh.triangulate_mesh
+    utils3d_moge.numpy.mesh.triangulate_mesh
 
 @overload
 def compute_face_corner_angles(vertices: numpy_.ndarray, faces: Optional[numpy_.ndarray] = None) -> numpy_.ndarray:
@@ -1488,7 +1488,7 @@ def compute_face_corner_angles(vertices: numpy_.ndarray, faces: Optional[numpy_.
 
 ## Returns
 - `angles` (ndarray): `(..., F, P)` face corner angles"""
-    utils3d.numpy.mesh.compute_face_corner_angles
+    utils3d_moge.numpy.mesh.compute_face_corner_angles
 
 @overload
 def compute_face_corner_normals(vertices: numpy_.ndarray, faces: Optional[numpy_.ndarray] = None, normalize: bool = True) -> numpy_.ndarray:
@@ -1501,7 +1501,7 @@ def compute_face_corner_normals(vertices: numpy_.ndarray, faces: Optional[numpy_
 
 ## Returns
 - `normals` (ndarray): (..., F, P, 3) face corner normals"""
-    utils3d.numpy.mesh.compute_face_corner_normals
+    utils3d_moge.numpy.mesh.compute_face_corner_normals
 
 @overload
 def compute_face_corner_tangents(vertices: numpy_.ndarray, uv: numpy_.ndarray, faces_vertices: Optional[numpy_.ndarray] = None, faces_uv: Optional[numpy_.ndarray] = None, normalize: bool = True) -> numpy_.ndarray:
@@ -1517,7 +1517,7 @@ def compute_face_corner_tangents(vertices: numpy_.ndarray, uv: numpy_.ndarray, f
 ## Returns
 - `tangents` (ndarray): `(..., F, P, 3, 2)` face corner tangents (and bitangents), 
     where the last dimension represents the tangent and bitangent vectors."""
-    utils3d.numpy.mesh.compute_face_corner_tangents
+    utils3d_moge.numpy.mesh.compute_face_corner_tangents
 
 @overload
 def compute_face_normals(vertices: numpy_.ndarray, faces: Optional[numpy_.ndarray] = None) -> numpy_.ndarray:
@@ -1529,7 +1529,7 @@ def compute_face_normals(vertices: numpy_.ndarray, faces: Optional[numpy_.ndarra
 
 ## Returns
 - `normals` (ndarray): `(..., F, 3)` face normals. Always normalized."""
-    utils3d.numpy.mesh.compute_face_normals
+    utils3d_moge.numpy.mesh.compute_face_normals
 
 @overload
 def compute_face_tangents(vertices: numpy_.ndarray, uv: numpy_.ndarray, faces_vertices: Optional[numpy_.ndarray] = None, faces_uv: Optional[numpy_.ndarray] = None, normalize: bool = True) -> numpy_.ndarray:
@@ -1544,7 +1544,7 @@ def compute_face_tangents(vertices: numpy_.ndarray, uv: numpy_.ndarray, faces_ve
 ## Returns
 - `tangents` (ndarray): `(..., F, 3, 2)` face corner tangents (and bitangents), 
     where the last dimension represents the tangent and bitangent vectors."""
-    utils3d.numpy.mesh.compute_face_tangents
+    utils3d_moge.numpy.mesh.compute_face_tangents
 
 @overload
 def compute_vertex_normals(vertices: numpy_.ndarray, faces: numpy_.ndarray, weighted: Literal['uniform', 'area', 'angle'] = 'uniform') -> numpy_.ndarray:
@@ -1556,7 +1556,7 @@ def compute_vertex_normals(vertices: numpy_.ndarray, faces: numpy_.ndarray, weig
 
 ## Returns
     normals (ndarray): [..., N, 3] vertex normals (already normalized to unit vectors)"""
-    utils3d.numpy.mesh.compute_vertex_normals
+    utils3d_moge.numpy.mesh.compute_vertex_normals
 
 @overload
 def remove_corrupted_faces(faces: numpy_.ndarray) -> numpy_.ndarray:
@@ -1567,7 +1567,7 @@ def remove_corrupted_faces(faces: numpy_.ndarray) -> numpy_.ndarray:
 
 ## Returns
     ndarray: [T_, 3] triangular face indices"""
-    utils3d.numpy.mesh.remove_corrupted_faces
+    utils3d_moge.numpy.mesh.remove_corrupted_faces
 
 @overload
 def merge_duplicate_vertices(vertices: numpy_.ndarray, faces: numpy_.ndarray, tol: float = 1e-06) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1582,7 +1582,7 @@ Duplicate vertices are merged by selecte one of them, and the face indices are u
 ## Returns
     vertices (ndarray): [N_, 3] 3-dimensional vertices
     faces (ndarray): [T, 3] triangular face indices"""
-    utils3d.numpy.mesh.merge_duplicate_vertices
+    utils3d_moge.numpy.mesh.merge_duplicate_vertices
 
 @overload
 def remove_unused_vertices(faces: numpy_.ndarray, *vertice_attrs, return_indices: bool = False) -> Tuple[numpy_.ndarray, ...]:
@@ -1597,7 +1597,7 @@ Unreferenced vertices are removed, and the face indices are updated accordingly.
     faces (ndarray): [T, P] face indices
     *vertice_attrs: vertex attributes
     indices (ndarray, optional): [N] indices of vertices that are kept. Defaults to None."""
-    utils3d.numpy.mesh.remove_unused_vertices
+    utils3d_moge.numpy.mesh.remove_unused_vertices
 
 @overload
 def subdivide_mesh(vertices: numpy_.ndarray, faces: numpy_.ndarray, level: int = 1) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1612,7 +1612,7 @@ NOTE: All original vertices are kept, and new vertices are appended to the end o
 ## Returns
     vertices (ndarray): [N_, 3] subdivided 3-dimensional vertices
     faces (ndarray): [(4 ** level) * T, 3] subdivided triangular face indices"""
-    utils3d.numpy.mesh.subdivide_mesh
+    utils3d_moge.numpy.mesh.subdivide_mesh
 
 @overload
 def mesh_edges(faces: Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray], ForwardRef('csr_array')], return_face2edge: bool = False, return_edge2face: bool = False, return_counts: bool = False) -> Tuple[numpy_.ndarray, Union[numpy_.ndarray, ForwardRef('csr_array')], ForwardRef('csr_array'), ForwardRef('ndarray')]:
@@ -1638,7 +1638,7 @@ If `return_face2edge`, `return_edge2face`, `return_opposite_edge`, or `return_co
     - `(F, E)` if input `faces` is segmented array
 - `edge2face` (csr_array): `(E, F)` binary sparse CSR matrix of edge to face.
 - `counts` (ndarray): `(E,)` counts of each edge"""
-    utils3d.numpy.mesh.mesh_edges
+    utils3d_moge.numpy.mesh.mesh_edges
 
 @overload
 def mesh_half_edges(faces: Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray], ForwardRef('csr_array')], return_face2edge: bool = False, return_edge2face: bool = False, return_twin: bool = False, return_next: bool = False, return_prev: bool = False, return_counts: bool = False) -> Tuple[numpy_.ndarray, Union[numpy_.ndarray, ForwardRef('csr_array')], ForwardRef('csr_array'), numpy_.ndarray, numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]:
@@ -1673,7 +1673,7 @@ If `return_face2edge`, `return_edge2face`, `return_opposite_edge`, or `return_co
 - `counts` (ndarray): `(E,)` counts of each half edge
 
 NOTE: If the mesh is not manifold, `twin`, `next`, and `prev` can point to arbitrary one of the candidates."""
-    utils3d.numpy.mesh.mesh_half_edges
+    utils3d_moge.numpy.mesh.mesh_half_edges
 
 @overload
 def mesh_connected_components(faces: Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray], ForwardRef('csr_array'), NoneType] = None, num_vertices: Optional[int] = None) -> Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray]]:
@@ -1695,7 +1695,7 @@ If `num_vertices` is given, return:
 If `num_vertices` is None, return:
 - `vertices_ids` (ndarray): (N,) vertex indices that are in the edges
 - `labels` (ndarray): (N,) int32 component labels corresponding to `vertices_ids`"""
-    utils3d.numpy.mesh.mesh_connected_components
+    utils3d_moge.numpy.mesh.mesh_connected_components
 
 @overload
 def graph_connected_components(edges: numpy_.ndarray, num_vertices: Optional[int] = None) -> Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray]]:
@@ -1713,7 +1713,7 @@ If `num_vertices` is given, return:
 If `num_vertices` is None, return:
 - `vertices_ids` (ndarray): (N,) vertex indices that are in the edges
 - `labels` (ndarray): (N,) int32 component labels corresponding to `vertices_ids`"""
-    utils3d.numpy.mesh.graph_connected_components
+    utils3d_moge.numpy.mesh.graph_connected_components
 
 @overload
 def mesh_adjacency_graph(adjacency: Literal['vertex2edge', 'vertex2face', 'edge2vertex', 'edge2face', 'face2edge', 'face2vertex', 'vertex2edge2vertex', 'vertex2face2vertex', 'edge2vertex2edge', 'edge2face2edge', 'face2edge2face', 'face2vertex2face'], faces: Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray], ForwardRef('csr_array'), NoneType] = None, edges: Optional[numpy_.ndarray] = None, num_vertices: Optional[int] = None, self_loop: bool = False) -> 'csr_array':
@@ -1742,11 +1742,11 @@ def mesh_adjacency_graph(adjacency: Literal['vertex2edge', 'vertex2face', 'edge2
 
 ## Returns
 - `graph` (csr_array): adjacency graph in csr format"""
-    utils3d.numpy.mesh.mesh_adjacency_graph
+    utils3d_moge.numpy.mesh.mesh_adjacency_graph
 
 @overload
 def flatten_mesh_indices(*args: numpy_.ndarray) -> Tuple[numpy_.ndarray, ...]:
-    utils3d.numpy.mesh.flatten_mesh_indices
+    utils3d_moge.numpy.mesh.flatten_mesh_indices
 
 @overload
 def create_cube_mesh(tri: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1758,12 +1758,12 @@ def create_cube_mesh(tri: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarray]
 ### Returns
     vertices (ndarray): shape (8, 3) 
     faces (ndarray): shape (12, 3)"""
-    utils3d.numpy.mesh.create_cube_mesh
+    utils3d_moge.numpy.mesh.create_cube_mesh
 
 @overload
 def create_icosahedron_mesh():
     """Create an icosahedron mesh of centered at origin."""
-    utils3d.numpy.mesh.create_icosahedron_mesh
+    utils3d_moge.numpy.mesh.create_icosahedron_mesh
 
 @overload
 def create_square_mesh(tri: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarray]:
@@ -1772,12 +1772,12 @@ def create_square_mesh(tri: bool = False) -> Tuple[numpy_.ndarray, numpy_.ndarra
 ## Returns
     vertices (ndarray): shape (4, 3)
     faces (ndarray): shape (1, 4)"""
-    utils3d.numpy.mesh.create_square_mesh
+    utils3d_moge.numpy.mesh.create_square_mesh
 
 @overload
 def create_camera_frustum_mesh(extrinsics: numpy_.ndarray, intrinsics: numpy_.ndarray, depth: float = 1.0) -> Tuple[numpy_.ndarray, numpy_.ndarray, numpy_.ndarray]:
     """Create a triangle mesh of camera frustum."""
-    utils3d.numpy.mesh.create_camera_frustum_mesh
+    utils3d_moge.numpy.mesh.create_camera_frustum_mesh
 
 @overload
 def merge_meshes(meshes: List[Tuple[numpy_.ndarray, ...]]) -> Tuple[numpy_.ndarray, ...]:
@@ -1789,7 +1789,7 @@ def merge_meshes(meshes: List[Tuple[numpy_.ndarray, ...]]) -> Tuple[numpy_.ndarr
 ## Returns
     - `faces`: [sum(T_i), P] merged face indices, contigous from 0 to sum(T_i) * P - 1
     - `*vertice_attrs`: [sum(T_i) * P, ...] merged vertex attributes, where every P values correspond to a face"""
-    utils3d.numpy.mesh.merge_meshes
+    utils3d_moge.numpy.mesh.merge_meshes
 
 @overload
 def uv_map(*size: Union[int, Tuple[int, int]], top: float = 0.0, left: float = 0.0, bottom: float = 1.0, right: float = 1.0, dtype: numpy_.dtype = numpy_.float32) -> numpy_.ndarray:
@@ -1814,7 +1814,7 @@ This is commonly used as normalized image coordinates in texture mapping (when i
  [[0.05, 0.15], [0.15, 0.15], ..., [0.95, 0.15]],
   ...             ...                  ...
  [[0.05, 0.95], [0.15, 0.95], ..., [0.95, 0.95]]]"""
-    utils3d.numpy.maps.uv_map
+    utils3d_moge.numpy.maps.uv_map
 
 @overload
 def pixel_coord_map(*size: Union[int, Tuple[int, int]], top: int = 0, left: int = 0, convention: Literal['integer-center', 'integer-corner'] = 'integer-center', dtype: numpy_.dtype = numpy_.float32) -> numpy_.ndarray:
@@ -1845,7 +1845,7 @@ def pixel_coord_map(*size: Union[int, Tuple[int, int]], top: int = 0, left: int 
  [[0.5, 1.5], [1.5, 1.5], ..., [9.5, 1.5]],
   ...             ...                  ...
 [[0.5, 9.5], [1.5, 9.5], ..., [9.5, 9.5]]]"""
-    utils3d.numpy.maps.pixel_coord_map
+    utils3d_moge.numpy.maps.pixel_coord_map
 
 @overload
 def screen_coord_map(*size: Union[int, Tuple[int, int]], top: float = 1.0, left: float = 0.0, bottom: float = 0.0, right: float = 1.0, dtype: numpy_.dtype = numpy_.float32) -> numpy_.ndarray:
@@ -1862,7 +1862,7 @@ This is commonly used in graphics APIs like OpenGL.
 
 ## Returns
     (ndarray): shape (height, width, 2)"""
-    utils3d.numpy.maps.screen_coord_map
+    utils3d_moge.numpy.maps.screen_coord_map
 
 @overload
 def build_grid_mesh(height: int, width: int, *, shared_vertices: bool = True) -> numpy_.ndarray:
@@ -1901,7 +1901,7 @@ Returns
             |   (H-1,0)         |                  |    (H-1,W-1)   |
             (H-1)*W*4+1 -- (H-1)*W*4+2  ...        H*W*4 - 3 ------ H*W*4 - 2
         ```"""
-    utils3d.numpy.maps.build_grid_mesh
+    utils3d_moge.numpy.maps.build_grid_mesh
 
 @overload
 def build_mesh_from_map(*maps: numpy_.ndarray, mask: Optional[numpy_.ndarray] = None, domain: Literal['vertex', 'face'] = 'vertex', tri: bool = False) -> Tuple[numpy_.ndarray, ...]:
@@ -1916,7 +1916,7 @@ def build_mesh_from_map(*maps: numpy_.ndarray, mask: Optional[numpy_.ndarray] = 
 ## Returns
     faces (ndarray): faces connecting neighboring pixels. shape (T, 4) if tri is False, else (T, 3)
     *attributes (ndarray): vertex or face attributes in corresponding order with input maps"""
-    utils3d.numpy.maps.build_mesh_from_map
+    utils3d_moge.numpy.maps.build_mesh_from_map
 
 @overload
 def build_mesh_from_depth_map(depth: numpy_.ndarray, *maps: numpy_.ndarray, intrinsics: numpy_.ndarray, extrinsics: Optional[numpy_.ndarray] = None, atol: Optional[float] = None, rtol: Optional[float] = None, domain: Literal['vertex', 'face'] = 'vertex', tri: bool = False) -> Tuple[numpy_.ndarray, ...]:
@@ -1937,7 +1937,7 @@ def build_mesh_from_depth_map(depth: numpy_.ndarray, *maps: numpy_.ndarray, intr
     faces (ndarray): [T, 3] faces
     vertices (ndarray): [N, 3] vertices
     *attributes (ndarray): [N, C] vertex attributes or [T, C] face attributes"""
-    utils3d.numpy.maps.build_mesh_from_depth_map
+    utils3d_moge.numpy.maps.build_mesh_from_depth_map
 
 @overload
 def depth_map_edge(depth: numpy_.ndarray, atol: Optional[float] = None, rtol: Optional[float] = None, ltol: Optional[float] = None, kernel_size: int = 3, mask: numpy_.ndarray = None) -> numpy_.ndarray:
@@ -1951,7 +1951,7 @@ def depth_map_edge(depth: numpy_.ndarray, atol: Optional[float] = None, rtol: Op
 
 ## Returns
     edge (ndarray): shape (..., height, width) of dtype torch.bool"""
-    utils3d.numpy.maps.depth_map_edge
+    utils3d_moge.numpy.maps.depth_map_edge
 
 @overload
 def depth_map_aliasing(depth: numpy_.ndarray, atol: float = None, rtol: float = None, kernel_size: int = 3, mask: numpy_.ndarray = None) -> numpy_.ndarray:
@@ -1963,7 +1963,7 @@ def depth_map_aliasing(depth: numpy_.ndarray, atol: float = None, rtol: float = 
 
 ## Returns
     edge (ndarray): shape (..., height, width) of dtype torch.bool"""
-    utils3d.numpy.maps.depth_map_aliasing
+    utils3d_moge.numpy.maps.depth_map_aliasing
 
 @overload
 def normal_map_edge(normals: numpy_.ndarray, tol: float, kernel_size: int = 3, mask: numpy_.ndarray = None) -> numpy_.ndarray:
@@ -1975,7 +1975,7 @@ def normal_map_edge(normals: numpy_.ndarray, tol: float, kernel_size: int = 3, m
 
 ## Returns
     edge (ndarray): shape (..., height, width) of dtype torch.bool"""
-    utils3d.numpy.maps.normal_map_edge
+    utils3d_moge.numpy.maps.normal_map_edge
 
 @overload
 def point_map_to_normal_map(point: numpy_.ndarray, mask: numpy_.ndarray = None, edge_threshold: float = None) -> numpy_.ndarray:
@@ -1988,7 +1988,7 @@ def point_map_to_normal_map(point: numpy_.ndarray, mask: numpy_.ndarray = None, 
 
 ## Returns
     normal (ndarray): shape (height, width, 3), normal map. """
-    utils3d.numpy.maps.point_map_to_normal_map
+    utils3d_moge.numpy.maps.point_map_to_normal_map
 
 @overload
 def depth_map_to_point_map(depth: numpy_.ndarray, intrinsics: numpy_.ndarray, extrinsics: numpy_.ndarray = None) -> numpy_.ndarray:
@@ -2001,7 +2001,7 @@ def depth_map_to_point_map(depth: numpy_.ndarray, intrinsics: numpy_.ndarray, ex
 
 ## Returns
     points (ndarray): [..., N, 3] 3d points"""
-    utils3d.numpy.maps.depth_map_to_point_map
+    utils3d_moge.numpy.maps.depth_map_to_point_map
 
 @overload
 def depth_map_to_normal_map(depth: numpy_.ndarray, intrinsics: numpy_.ndarray, mask: numpy_.ndarray = None, edge_threshold: float = None) -> numpy_.ndarray:
@@ -2015,7 +2015,7 @@ def depth_map_to_normal_map(depth: numpy_.ndarray, intrinsics: numpy_.ndarray, m
 
 ## Returns
     normal (ndarray): shape (height, width, 3), normal map. """
-    utils3d.numpy.maps.depth_map_to_normal_map
+    utils3d_moge.numpy.maps.depth_map_to_normal_map
 
 @overload
 def chessboard(*size: Union[int, Tuple[int, int]], grid_size: int, color_a: numpy_.ndarray, color_b: numpy_.ndarray) -> numpy_.ndarray:
@@ -2029,7 +2029,7 @@ def chessboard(*size: Union[int, Tuple[int, int]], grid_size: int, color_a: nump
 
 ## Returns
     image (ndarray): shape (height, width, channels), chessboard image"""
-    utils3d.numpy.maps.chessboard
+    utils3d_moge.numpy.maps.chessboard
 
 @overload
 def masked_nearest_resize(*image: numpy_.ndarray, mask: numpy_.ndarray, size: Tuple[int, int], return_index: bool = False) -> Tuple[Unpack[Tuple[numpy_.ndarray, ...]], numpy_.ndarray, Tuple[numpy_.ndarray, ...]]:
@@ -2049,7 +2049,7 @@ def masked_nearest_resize(*image: numpy_.ndarray, mask: numpy_.ndarray, size: Tu
 - `*resized_image`: resized image(s) of shape `(..., H', W', C)`. or `(..., H', W')`
 - `resized_mask`: mask of the resized map of shape `(..., H', W')`
 - `nearest_indices`: tuple of shape `(..., H', W')`. The nearest neighbor indices of the resized map of each dimension."""
-    utils3d.numpy.maps.masked_nearest_resize
+    utils3d_moge.numpy.maps.masked_nearest_resize
 
 @overload
 def masked_area_resize(*image: numpy_.ndarray, mask: numpy_.ndarray, size: Tuple[int, int]) -> Tuple[Unpack[Tuple[numpy_.ndarray, ...]], numpy_.ndarray]:
@@ -2064,7 +2064,7 @@ def masked_area_resize(*image: numpy_.ndarray, mask: numpy_.ndarray, size: Tuple
 ### Returns
 - `*resized_image`: resized image(s) of shape `(..., H', W', C)`. or `(..., H', W')`
 - `resized_mask`: mask of the resized map of shape `(..., H', W')`"""
-    utils3d.numpy.maps.masked_area_resize
+    utils3d_moge.numpy.maps.masked_area_resize
 
 @overload
 def colorize_depth_map(depth: numpy_.ndarray, mask: numpy_.ndarray = None, near: Optional[float] = None, far: Optional[float] = None, cmap: str = 'Spectral') -> numpy_.ndarray:
@@ -2079,7 +2079,7 @@ def colorize_depth_map(depth: numpy_.ndarray, mask: numpy_.ndarray = None, near:
 
 ## Returns
     - `colored` (ndarray): shape (..., H, W, 3), dtype=uint8, RGB [0, 255]"""
-    utils3d.numpy.maps.colorize_depth_map
+    utils3d_moge.numpy.maps.colorize_depth_map
 
 @overload
 def colorize_normal_map(normal: numpy_.ndarray, mask: numpy_.ndarray = None, flip_yz: bool = False, normalize: bool = True) -> numpy_.ndarray:
@@ -2094,7 +2094,7 @@ def colorize_normal_map(normal: numpy_.ndarray, mask: numpy_.ndarray = None, fli
 
 ## Returns
     - `colored` (ndarray): shape (H, W, 3), dtype=uint8, RGB in [0, 255]"""
-    utils3d.numpy.maps.colorize_normal_map
+    utils3d_moge.numpy.maps.colorize_normal_map
 
 @overload
 def colorize_segmentation_map(segmentation: numpy_.ndarray, mask: Optional[numpy_.ndarray] = None, vdim: int = 0) -> numpy_.ndarray:
@@ -2109,7 +2109,7 @@ Parameters
 Returns
 ----
 - `colored` (ndarray): shape (..., H, W, 3), dtype=uint8, RGB in [0, 255]"""
-    utils3d.numpy.maps.colorize_segmentation_map
+    utils3d_moge.numpy.maps.colorize_segmentation_map
 
 @overload
 def colorize_probability_map(probability: numpy_.ndarray, mask: Optional[numpy_.ndarray] = None, cmap: str = 'viridis', alpha: float = 1.0, beta: float = 1.0):
@@ -2140,7 +2140,7 @@ Examples for tuning `alpha` and `beta`
 | `alpha=0.3, beta=1.0` | Fast early rise, then gradual flattening | Emphasize tiny probabilities near zero |
 | `alpha=1.0, beta=0.3` | Flat early, then sharp rise near the end | Emphasize subtle differences near certainty (close to 1) |
 | `alpha=0.5, beta=0.5` | Hourglass-like (inverse-S) | Increase contrast near both extremes globally |"""
-    utils3d.numpy.maps.colorize_probability_map
+    utils3d_moge.numpy.maps.colorize_probability_map
 
 @overload
 def flood_fill(*image: numpy_.ndarray, mask: numpy_.ndarray, return_index: bool = False) -> numpy_.ndarray:
@@ -2156,7 +2156,7 @@ Returns
 - `*filled_image` (ndarray): shape (..., height, width, [C]), flood filled map
 - `filled_indices` (Tuple[ndarray, ...], optional): tuple of shape (..., height, width). The nearest neighbor indices of each pixel in the original map.
     It satisfies `filled_image = image[filled_indices]`"""
-    utils3d.numpy.maps.flood_fill
+    utils3d_moge.numpy.maps.flood_fill
 
 @overload
 def perlin_noise(x: numpy_.ndarray, seed: Optional[int] = None) -> numpy_.ndarray:
@@ -2171,7 +2171,7 @@ Parameters
 Returns
 ----
 - `y` (ndarray): shape (*batch_shape, N_1, ..., N_D), Perlin noise value at the given coordinates and seed. Value range is approximately [-1, 1]"""
-    utils3d.numpy.maps.perlin_noise
+    utils3d_moge.numpy.maps.perlin_noise
 
 @overload
 def perlin_noise_map(size: Tuple[int, ...], frequency: Union[float, numpy_.ndarray], seed: Optional[int] = None, dtype: Optional[numpy_.dtype] = numpy_.float32) -> numpy_.ndarray:
@@ -2187,7 +2187,7 @@ Parameters
 Returns
 ----
 - `noise_map` (ndarray): shape (..., H, W), Perlin noise map. Value range is approximately [-1, 1]"""
-    utils3d.numpy.maps.perlin_noise_map
+    utils3d_moge.numpy.maps.perlin_noise_map
 
 @overload
 def fractal_perlin_noise_map(size: Tuple[int, ...], base_frequency: Union[float, numpy_.ndarray], octaves: int = 4, lacunarity: float = 2.0, gain: float = 0.5, seed: Optional[int] = None, dtype: Optional[numpy_.dtype] = numpy_.float32) -> numpy_.ndarray:
@@ -2206,16 +2206,16 @@ Parameters
 Returns
 ----
 - `noise_map` (ndarray): shape (..., H, W), fractal Perlin noise map. Value range is approximately [-1, 1]"""
-    utils3d.numpy.maps.fractal_perlin_noise_map
+    utils3d_moge.numpy.maps.fractal_perlin_noise_map
 
 @overload
 def RastContext(*args, **kwargs):
     """Context for numpy-side rasterization. Based on moderngl.
     """
-    utils3d.numpy.rasterization.RastContext
+    utils3d_moge.numpy.rasterization.RastContext
 
 @overload
-def rasterize_triangles(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: Optional[numpy_.ndarray] = None, attributes_domain: Optional[Literal['vertex', 'face']] = 'vertex', faces: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, cull_backface: bool = False, return_depth: bool = False, return_interpolation: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d.numpy.rasterization.RastContext] = None) -> Dict[str, numpy_.ndarray]:
+def rasterize_triangles(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: Optional[numpy_.ndarray] = None, attributes_domain: Optional[Literal['vertex', 'face']] = 'vertex', faces: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, cull_backface: bool = False, return_depth: bool = False, return_interpolation: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None) -> Dict[str, numpy_.ndarray]:
     """Rasterize triangles.
 
 Parameters
@@ -2246,10 +2246,10 @@ if return_depth is True
 if return_interpolation is True
 - `interpolation_id` (ndarray): (H, W) int32 triangle ID map
 - `interpolation_uv` (ndarray): (H, W, 2) float32 triangle UV (first two channels of barycentric coordinates)"""
-    utils3d.numpy.rasterization.rasterize_triangles
+    utils3d_moge.numpy.rasterization.rasterize_triangles
 
 @overload
-def rasterize_triangles_peeling(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: numpy_.ndarray, attributes_domain: Literal['vertex', 'face'] = 'vertex', faces: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, cull_backface: bool = False, return_depth: bool = False, return_interpolation: bool = False, ctx: Optional[utils3d.numpy.rasterization.RastContext] = None) -> Iterator[Iterator[Dict[str, numpy_.ndarray]]]:
+def rasterize_triangles_peeling(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: numpy_.ndarray, attributes_domain: Literal['vertex', 'face'] = 'vertex', faces: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, cull_backface: bool = False, return_depth: bool = False, return_interpolation: bool = False, ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None) -> Iterator[Iterator[Dict[str, numpy_.ndarray]]]:
     """Rasterize triangles with depth peeling.
 
 Parameters
@@ -2301,10 +2301,10 @@ for i, layer_output in enumerate(rasterize_triangles_peeling(
     if i >= 4:  # Stop after 5 layers at most
         break
 ```"""
-    utils3d.numpy.rasterization.rasterize_triangles_peeling
+    utils3d_moge.numpy.rasterization.rasterize_triangles_peeling
 
 @overload
-def rasterize_lines(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: Optional[numpy_.ndarray], attributes_domain: Literal['vertex', 'line'] = 'vertex', lines: numpy_.ndarray | None = None, view: Optional[numpy_.ndarray] = None, projection: Optional[numpy_.ndarray] = None, extrinsics: Optional[numpy_.ndarray] = None, intrinsics: Optional[numpy_.ndarray] = None, near: float = 0.01, far: float = inf, line_width: float = 1.0, return_depth: bool = False, return_interpolation: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d.numpy.rasterization.RastContext] = None) -> Tuple[numpy_.ndarray, ...]:
+def rasterize_lines(size: Tuple[int, int], *, vertices: numpy_.ndarray, attributes: Optional[numpy_.ndarray], attributes_domain: Literal['vertex', 'line'] = 'vertex', lines: numpy_.ndarray | None = None, view: Optional[numpy_.ndarray] = None, projection: Optional[numpy_.ndarray] = None, extrinsics: Optional[numpy_.ndarray] = None, intrinsics: Optional[numpy_.ndarray] = None, near: float = 0.01, far: float = inf, line_width: float = 1.0, return_depth: bool = False, return_interpolation: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None) -> Tuple[numpy_.ndarray, ...]:
     """Rasterize lines.
 
 Parameters
@@ -2336,10 +2336,10 @@ if return_depth is True
 if return_interpolation is True
 - `interpolation_id` (ndarray): (H, W) int32 triangle ID map
 - `interpolation_uv` (ndarray): (H, W, 2) float32 triangle UV (first two channels of barycentric coordinates)"""
-    utils3d.numpy.rasterization.rasterize_lines
+    utils3d_moge.numpy.rasterization.rasterize_lines
 
 @overload
-def rasterize_point_cloud(size: Tuple[int, int], *, points: numpy_.ndarray, point_sizes: Union[float, numpy_.ndarray] = 10, point_size_in: Literal['2d', '3d'] = '2d', point_shape: Literal['triangle', 'square', 'pentagon', 'hexagon', 'circle'] = 'square', attributes: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, return_depth: bool = False, return_point_id: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d.numpy.rasterization.RastContext] = None) -> Dict[str, numpy_.ndarray]:
+def rasterize_point_cloud(size: Tuple[int, int], *, points: numpy_.ndarray, point_sizes: Union[float, numpy_.ndarray] = 10, point_size_in: Literal['2d', '3d'] = '2d', point_shape: Literal['triangle', 'square', 'pentagon', 'hexagon', 'circle'] = 'square', attributes: Optional[numpy_.ndarray] = None, view: numpy_.ndarray = None, projection: numpy_.ndarray = None, extrinsics: numpy_.ndarray = None, intrinsics: numpy_.ndarray = None, near: float = 0.01, far: float = inf, return_depth: bool = False, return_point_id: bool = False, background: Optional[Dict[str, numpy_.ndarray]] = None, ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None) -> Dict[str, numpy_.ndarray]:
     """Rasterize point cloud.
 
 Parameters
@@ -2371,17 +2371,17 @@ if return_depth is True
 
 if return_point_id is True
 - `point_id` (ndarray): (H, W) int32 point ID map"""
-    utils3d.numpy.rasterization.rasterize_point_cloud
+    utils3d_moge.numpy.rasterization.rasterize_point_cloud
 
 @overload
-def sample_texture(uv_map: numpy_.ndarray, texture_map: numpy_.ndarray, interpolation: Literal['linear', 'nearest'] = 'linear', mipmap_level: Union[int, Tuple[int, int]] = 0, repeat: Union[bool, Tuple[bool, bool]] = False, anisotropic: float = 1.0, ctx: Optional[utils3d.numpy.rasterization.RastContext] = None) -> numpy_.ndarray:
+def sample_texture(uv_map: numpy_.ndarray, texture_map: numpy_.ndarray, interpolation: Literal['linear', 'nearest'] = 'linear', mipmap_level: Union[int, Tuple[int, int]] = 0, repeat: Union[bool, Tuple[bool, bool]] = False, anisotropic: float = 1.0, ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None) -> numpy_.ndarray:
     """Sample from a texture map with a UV map."""
-    utils3d.numpy.rasterization.sample_texture
+    utils3d_moge.numpy.rasterization.sample_texture
 
 @overload
-def test_rasterization(ctx: Optional[utils3d.numpy.rasterization.RastContext] = None):
+def test_rasterization(ctx: Optional[utils3d_moge.numpy.rasterization.RastContext] = None):
     """Test if rasterization works. It will render a cube with random colors and save it as a CHECKME.png file."""
-    utils3d.numpy.rasterization.test_rasterization
+    utils3d_moge.numpy.rasterization.test_rasterization
 
 @overload
 def read_extrinsics_from_colmap(file: Union[str, pathlib._local.Path]) -> Union[numpy_.ndarray, List[int], List[str]]:
@@ -2392,7 +2392,7 @@ def read_extrinsics_from_colmap(file: Union[str, pathlib._local.Path]) -> Union[
     extrinsics: (N, 4, 4) array of extrinsics.
     camera_ids: List of int, camera ids. Length is N. Note that camera ids in colmap typically starts from 1.
     image_names: List of str, image names. Length is N."""
-    utils3d.numpy.io.colmap.read_extrinsics_from_colmap
+    utils3d_moge.numpy.io.colmap.read_extrinsics_from_colmap
 
 @overload
 def read_intrinsics_from_colmap(file: Union[str, pathlib._local.Path], normalize: bool = False) -> Tuple[List[int], numpy_.ndarray, numpy_.ndarray]:
@@ -2404,7 +2404,7 @@ def read_intrinsics_from_colmap(file: Union[str, pathlib._local.Path], normalize
     camera_ids: List of int, camera ids. Length is N. Note that camera ids in colmap typically starts from 1.
     intrinsics: (N, 3, 3) array of intrinsics.
     distortions: (N, 5) array of distortions."""
-    utils3d.numpy.io.colmap.read_intrinsics_from_colmap
+    utils3d_moge.numpy.io.colmap.read_intrinsics_from_colmap
 
 @overload
 def write_extrinsics_as_colmap(file: Union[str, pathlib._local.Path], extrinsics: numpy_.ndarray, image_names: Union[str, List[str]] = 'image_{i:04d}.png', camera_ids: List[int] = None):
@@ -2416,7 +2416,7 @@ def write_extrinsics_as_colmap(file: Union[str, pathlib._local.Path], extrinsics
         If str, it should be a format string with `i` as the index. (i starts from 1, in correspondence with IMAGE_ID in colmap)
     camera_ids: List of int, camera ids. Length is N.
         If None, it will be set to [1, 2, ..., N]."""
-    utils3d.numpy.io.colmap.write_extrinsics_as_colmap
+    utils3d_moge.numpy.io.colmap.write_extrinsics_as_colmap
 
 @overload
 def write_intrinsics_as_colmap(file: Union[str, pathlib._local.Path], intrinsics: numpy_.ndarray, width: int, height: int, normalized: bool = False):
@@ -2427,10 +2427,10 @@ def write_intrinsics_as_colmap(file: Union[str, pathlib._local.Path], intrinsics
     width: Image width.
     height: Image height.
     normalized: Whether the intrinsics are normalized. If True, the intrinsics will unnormalized for writing."""
-    utils3d.numpy.io.colmap.write_intrinsics_as_colmap
+    utils3d_moge.numpy.io.colmap.write_intrinsics_as_colmap
 
 @overload
-def read_obj(file: Union[str, pathlib._local.Path, _io.TextIOWrapper], encoding: Optional[str] = None, ignore_unknown: bool = False) -> utils3d.numpy.io.obj.WavefrontOBJDict:
+def read_obj(file: Union[str, pathlib._local.Path, _io.TextIOWrapper], encoding: Optional[str] = None, ignore_unknown: bool = False) -> utils3d_moge.numpy.io.obj.WavefrontOBJDict:
     """Read wavefront .obj file.
 
 Parameters
@@ -2475,11 +2475,11 @@ For example, the second material has name `material_names[1]`, and its faces are
 
 Material library:
 - `mtllib` (List[str]): list of material library filenames - `mtllib` lines in .obj file."""
-    utils3d.numpy.io.obj.read_obj
+    utils3d_moge.numpy.io.obj.read_obj
 
 @overload
-def write_obj(file: Union[str, pathlib._local.Path, os.PathLike], obj: utils3d.numpy.io.obj.WavefrontOBJDict, encoding: Optional[str] = None):
-    utils3d.numpy.io.obj.write_obj
+def write_obj(file: Union[str, pathlib._local.Path, os.PathLike], obj: utils3d_moge.numpy.io.obj.WavefrontOBJDict, encoding: Optional[str] = None):
+    utils3d_moge.numpy.io.obj.write_obj
 
 @overload
 def read_ply(file: Union[str, os.PathLike, IO]) -> Dict[str, Dict[str, Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray]]]]:
@@ -2513,12 +2513,12 @@ Performance
 
 Tested on a few binary PLY files:
 
-| Content Type   |  `utils3d` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
+| Content Type   |  `utils3d_moge` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
 |-----------  |------------| -------- |-----------|-----------| ---------|
 | Point Cloud (V=921,600) | 26.3 ms | 132.8 ms | 36.8 ms | 23.1 ms | 25.8 ms |
 | Triangle Mesh (V=425,949, F=841,148) | 17.4 ms | 144.8 ms | 341.9 ms | 2655.5 ms | 366.8 ms |
 | Polygon Mesh (V=437,645, F=871,414) | 289.5 ms | x | x | 1999.5 ms | 3905.3 ms |"""
-    utils3d.numpy.io.ply.read_ply
+    utils3d_moge.numpy.io.ply.read_ply
 
 @overload
 def write_ply(file: Union[str, os.PathLike, IO], data: Dict[str, Dict[str, Union[numpy_.ndarray, Tuple[numpy_.ndarray, numpy_.ndarray]]]], format_: Literal['ascii', 'binary_little_endian', 'binary_big_endian'] = 'binary_little_endian') -> None:
@@ -2548,12 +2548,12 @@ Parameters
 Performance
 -------
 
-| Content Type   |  `utils3d` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
+| Content Type   |  `utils3d_moge` | `Open3D` | `Trimesh` | `plyfile` | `meshio` |
 |-----------  |------------| -------- |-----------|-----------|---------|
 | Point Cloud (V=921,600)| 45.1 ms | 175.1 ms | 47.7 ms | 9.2 ms | 43.9 ms |
 | Triangle Mesh (V=425,949, F=841,148) | 38.3 ms | 137.9 ms | 41.3 ms | 2063.1 ms | 46.9 ms |
 | Polygon Mesh (V=437,645, F=871,414) | 234.0 ms | x | x | 1653.2 ms | 12360.8 ms |"""
-    utils3d.numpy.io.ply.write_ply
+    utils3d_moge.numpy.io.ply.write_ply
 
 @overload
 def sliding_window(x: torch_.Tensor, window_size: Union[int, Tuple[int, ...]], stride: Union[int, Tuple[int, ...], NoneType] = None, dilation: Union[int, Tuple[int, ...], NoneType] = None, pad_size: Union[int, Tuple[int, int], Tuple[Tuple[int, int]], NoneType] = None, pad_mode: str = 'constant', pad_value: numbers.Number = 0, dim: Tuple[int, ...] = None) -> torch_.Tensor:
@@ -2584,19 +2584,19 @@ This function is a wrapper of `torch.nn.functional.unfold` with additional suppo
 - (Tensor): Sliding window of the input array. 
     - If no padding, the output is a view of the input array with zero copy.
     - Otherwise, the output is no longer a view but a copy of the padded array."""
-    utils3d.torch.utils.sliding_window
+    utils3d_moge.torch.utils.sliding_window
 
 @overload
 def masked_min(input: torch_.Tensor, mask: torch_.BoolTensor, dim: int = None, keepdim: bool = False) -> Union[torch_.Tensor, Tuple[torch_.Tensor, torch_.Tensor]]:
     """Similar to torch.min, but with mask
     """
-    utils3d.torch.utils.masked_min
+    utils3d_moge.torch.utils.masked_min
 
 @overload
 def masked_max(input: torch_.Tensor, mask: torch_.BoolTensor, dim: int = None, keepdim: bool = False) -> Union[torch_.Tensor, Tuple[torch_.Tensor, torch_.Tensor]]:
     """Similar to torch.max, but with mask
     """
-    utils3d.torch.utils.masked_max
+    utils3d_moge.torch.utils.masked_max
 
 @overload
 def lookup(key: torch_.Tensor, query: torch_.Tensor) -> torch_.LongTensor:
@@ -2615,7 +2615,7 @@ Notes
 ----
 - If using pytorch implementation (based on `torch.unique`), the complexity is `O((Q + K) * log(Q + K))` where `Q` is the number of queries and `K` is the number of keys.
 - If using triton implementation (based on hashmap), the average complexity `O(Q + K)`. Much faster for large `Q` and `K`."""
-    utils3d.torch.utils.lookup
+    utils3d_moge.torch.utils.lookup
 
 @overload
 def lookup_get(key: torch_.Tensor, value: torch_.Tensor, get_key: torch_.Tensor, default_value: Union[numbers.Number, torch_.Tensor] = 0) -> torch_.Tensor:
@@ -2629,7 +2629,7 @@ def lookup_get(key: torch_.Tensor, value: torch_.Tensor, get_key: torch_.Tensor,
 
 ## Returns
     `get_value` (Tensor): shape `(M, *value_shape)`, result values corresponding to `get_key`"""
-    utils3d.torch.utils.lookup_get
+    utils3d_moge.torch.utils.lookup_get
 
 @overload
 def lookup_set(key: torch_.Tensor, value: torch_.Tensor, set_key: torch_.Tensor, set_value: torch_.Tensor, append: bool = False, inplace: bool = False) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -2646,7 +2646,7 @@ def lookup_set(key: torch_.Tensor, value: torch_.Tensor, set_key: torch_.Tensor,
 ## Returns
 - `result_key` (Tensor): shape `(N_new, *value_shape)`. N_new = N + number of new keys added if append is True, else N.
 - `result_value (Tensor): shape `(N_new, *value_shape)` """
-    utils3d.torch.utils.lookup_set
+    utils3d_moge.torch.utils.lookup_set
 
 @overload
 def csr_matrix_from_dense_indices(indices: torch_.Tensor, n_cols: int) -> torch_.Tensor:
@@ -2659,13 +2659,13 @@ def csr_matrix_from_dense_indices(indices: torch_.Tensor, n_cols: int) -> torch_
 
 ## Returns
     Tensor: shape `(N, n_cols)` sparse CSR adjacency matrix"""
-    utils3d.torch.utils.csr_matrix_from_dense_indices
+    utils3d_moge.torch.utils.csr_matrix_from_dense_indices
 
 @overload
 def csr_eliminate_zeros(input: torch_.Tensor):
     """Remove zero elements from a sparse CSR tensor.
     """
-    utils3d.torch.utils.csr_eliminate_zeros
+    utils3d_moge.torch.utils.csr_eliminate_zeros
 
 @overload
 def group(labels: torch_.Tensor, data: Optional[torch_.Tensor] = None) -> List[Tuple[torch_.Tensor, torch_.Tensor]]:
@@ -2681,7 +2681,7 @@ def group(labels: torch_.Tensor, data: Optional[torch_.Tensor] = None) -> List[T
     - `label` (Tensor): shape (*label_dims,) the label of the group.
     - `data_in_group` (Tensor): shape (M, *data_dims) the data points in the group.
     If `data` is None, `data_in_group` will be the indices of the data points in the original array."""
-    utils3d.torch.utils.group
+    utils3d_moge.torch.utils.group
 
 @overload
 def lexsort(keys: Union[Sequence[torch_.Tensor], torch_.Tensor], dim: int = -1) -> torch_.Tensor:
@@ -2702,7 +2702,7 @@ Returns
 Notes
 -----
 Sorting is always stable."""
-    utils3d.torch.utils.lexsort
+    utils3d_moge.torch.utils.lexsort
 
 @overload
 def index_reduce(input: torch_.Tensor, indices: Union[Tuple[torch_.Tensor], List[torch_.Tensor]], values: torch_.Tensor, reduce: Literal['amin', 'amax', 'sum', 'prod', 'mean'], include_self: bool = True) -> torch_.Tensor:
@@ -2719,7 +2719,7 @@ Parameters
 Returns
 ----
 - (Tensor) the modified tensor after putting the values."""
-    utils3d.torch.utils.index_reduce
+    utils3d_moge.torch.utils.index_reduce
 
 @overload
 def index_reduce_(input: torch_.Tensor, indices: Union[Tuple[torch_.Tensor], List[torch_.Tensor]], values: torch_.Tensor, reduce: Literal['amin', 'amax', 'sum', 'prod', 'mean'], include_self: bool = True) -> torch_.Tensor:
@@ -2736,7 +2736,7 @@ Parameters
 Returns
 ----
 - (Tensor) the modified tensor after putting the values."""
-    utils3d.torch.utils.index_reduce_
+    utils3d_moge.torch.utils.index_reduce_
 
 @overload
 def scatter_argmax(input: torch_.Tensor, dim: int, index: torch_.Tensor, src: torch_.Tensor, include_self: bool = True) -> torch_.Tensor:
@@ -2758,7 +2758,7 @@ Notes
 ----
 - If multiple values in `src` are equal to the min value at a position, the one with the smallest index in `src` will be chosen.
 - If none of src was scattered to a position (i.e., not presented, or the min value is from the original input), the index will be -1."""
-    utils3d.torch.utils.scatter_argmax
+    utils3d_moge.torch.utils.scatter_argmax
 
 @overload
 def scatter_argmin(input: torch_.Tensor, dim: int, index: torch_.Tensor, src: torch_.Tensor, include_self: bool = True) -> torch_.Tensor:
@@ -2780,7 +2780,7 @@ Notes
 ----
 - If multiple values in `src` are equal to the min value at a position, the one with the smallest index in `src` will be chosen.
 - If none of src was scattered to a position (i.e., not presented, or the min value is from the original input), the index will be -1."""
-    utils3d.torch.utils.scatter_argmin
+    utils3d_moge.torch.utils.scatter_argmin
 
 @overload
 def reverse_permutation(perm: torch_.Tensor, dim: int = 0) -> torch_.Tensor:
@@ -2797,16 +2797,16 @@ Returns
 Notes
 -----
 Equivalent to `torch.argsort(perm, dim=dim)`, but more efficient."""
-    utils3d.torch.utils.reverse_permutation
+    utils3d_moge.torch.utils.reverse_permutation
 
 @overload
 def large_multinomial(weights: torch_.Tensor, num_samples: int, replacement: bool = False) -> torch_.Tensor:
-    utils3d.torch.utils.large_multinomial
+    utils3d_moge.torch.utils.large_multinomial
 
 @overload
 def matrix_trace(input: torch_.Tensor, dim1: int = -2, dim2: int = -1) -> torch_.Tensor:
     """Compute the trace of a batch of matrices"""
-    utils3d.torch.utils.matrix_trace
+    utils3d_moge.torch.utils.matrix_trace
 
 @overload
 def vector_outer(x: torch_.Tensor, y: Optional[torch_.Tensor] = None) -> torch_.Tensor:
@@ -2820,7 +2820,7 @@ Parameters
 Returns
 ----
 - `outer` (Tensor): shape `(..., M, N)` outer product of `x` and `y`."""
-    utils3d.torch.utils.vector_outer
+    utils3d_moge.torch.utils.vector_outer
 
 @overload
 def perspective_from_fov(*, fov_x: Union[float, torch_.Tensor, NoneType] = None, fov_y: Union[float, torch_.Tensor, NoneType] = None, fov_min: Union[float, torch_.Tensor, NoneType] = None, fov_max: Union[float, torch_.Tensor, NoneType] = None, aspect_ratio: Union[float, torch_.Tensor, NoneType] = None, near: Union[float, torch_.Tensor, NoneType], far: Union[float, torch_.Tensor, NoneType]) -> torch_.Tensor:
@@ -2828,7 +2828,7 @@ def perspective_from_fov(*, fov_x: Union[float, torch_.Tensor, NoneType] = None,
 
 ## Returns
     (Tensor): [..., 4, 4] perspective matrix"""
-    utils3d.torch.transforms.perspective_from_fov
+    utils3d_moge.torch.transforms.perspective_from_fov
 
 @overload
 def perspective_from_window(left: Union[float, torch_.Tensor], right: Union[float, torch_.Tensor], bottom: Union[float, torch_.Tensor], top: Union[float, torch_.Tensor], near: Union[float, torch_.Tensor], far: Union[float, torch_.Tensor]) -> torch_.Tensor:
@@ -2836,7 +2836,7 @@ def perspective_from_window(left: Union[float, torch_.Tensor], right: Union[floa
 
 ## Returns
     (Tensor): [..., 4, 4] perspective matrix"""
-    utils3d.torch.transforms.perspective_from_window
+    utils3d_moge.torch.transforms.perspective_from_window
 
 @overload
 def intrinsics_from_fov(*, fov_x: Union[float, torch_.Tensor, NoneType] = None, fov_y: Union[float, torch_.Tensor, NoneType] = None, fov_max: Union[float, torch_.Tensor, NoneType] = None, fov_min: Union[float, torch_.Tensor, NoneType] = None, cx: Union[float, torch_.Tensor] = 0.5, cy: Union[float, torch_.Tensor] = 0.5, aspect_ratio: Union[float, torch_.Tensor, NoneType] = None) -> torch_.Tensor:
@@ -2856,7 +2856,7 @@ Parameters
 Returns
 ----
     (Tensor): [..., 3, 3] OpenCV intrinsics matrix"""
-    utils3d.torch.transforms.intrinsics_from_fov
+    utils3d_moge.torch.transforms.intrinsics_from_fov
 
 @overload
 def intrinsics_from_focal_center(fx: Union[float, torch_.Tensor], fy: Union[float, torch_.Tensor], cx: Union[float, torch_.Tensor], cy: Union[float, torch_.Tensor]) -> torch_.Tensor:
@@ -2870,20 +2870,20 @@ def intrinsics_from_focal_center(fx: Union[float, torch_.Tensor], fy: Union[floa
 
 ## Returns
     (Tensor): [..., 3, 3] OpenCV intrinsics matrix"""
-    utils3d.torch.transforms.intrinsics_from_focal_center
+    utils3d_moge.torch.transforms.intrinsics_from_focal_center
 
 @overload
 def focal_to_fov(focal: torch_.Tensor):
-    utils3d.torch.transforms.focal_to_fov
+    utils3d_moge.torch.transforms.focal_to_fov
 
 @overload
 def fov_to_focal(fov: torch_.Tensor):
-    utils3d.torch.transforms.fov_to_focal
+    utils3d_moge.torch.transforms.fov_to_focal
 
 @overload
 def intrinsics_to_fov(intrinsics: torch_.Tensor) -> Tuple[torch_.Tensor, torch_.Tensor]:
     """NOTE: approximate FOV by assuming centered principal point"""
-    utils3d.torch.transforms.intrinsics_to_fov
+    utils3d_moge.torch.transforms.intrinsics_to_fov
 
 @overload
 def view_look_at(eye: torch_.Tensor, look_at: torch_.Tensor, up: torch_.Tensor) -> torch_.Tensor:
@@ -2896,7 +2896,7 @@ def view_look_at(eye: torch_.Tensor, look_at: torch_.Tensor, up: torch_.Tensor) 
 
 ## Returns
     (Tensor): [..., 4, 4], view matrix"""
-    utils3d.torch.transforms.view_look_at
+    utils3d_moge.torch.transforms.view_look_at
 
 @overload
 def extrinsics_look_at(eye: torch_.Tensor, look_at: torch_.Tensor, up: torch_.Tensor) -> torch_.Tensor:
@@ -2909,7 +2909,7 @@ def extrinsics_look_at(eye: torch_.Tensor, look_at: torch_.Tensor, up: torch_.Te
 
 ## Returns
     (Tensor): [..., 4, 4], extrinsics matrix"""
-    utils3d.torch.transforms.extrinsics_look_at
+    utils3d_moge.torch.transforms.extrinsics_look_at
 
 @overload
 def perspective_to_intrinsics(perspective: torch_.Tensor) -> torch_.Tensor:
@@ -2920,7 +2920,7 @@ def perspective_to_intrinsics(perspective: torch_.Tensor) -> torch_.Tensor:
 
 ## Returns
     (Tensor): shape [..., 3, 3] OpenCV intrinsics"""
-    utils3d.torch.transforms.perspective_to_intrinsics
+    utils3d_moge.torch.transforms.perspective_to_intrinsics
 
 @overload
 def intrinsics_to_perspective(intrinsics: torch_.Tensor, near: Union[float, torch_.Tensor], far: Union[float, torch_.Tensor]) -> torch_.Tensor:
@@ -2933,7 +2933,7 @@ NOTE: not work for tile-shifting intrinsics currently
     far (float | Tensor): [...] far plane to clip
 ## Returns
     (Tensor): [..., 4, 4] OpenGL perspective matrix"""
-    utils3d.torch.transforms.intrinsics_to_perspective
+    utils3d_moge.torch.transforms.intrinsics_to_perspective
 
 @overload
 def extrinsics_to_view(extrinsics: torch_.Tensor) -> torch_.Tensor:
@@ -2944,7 +2944,7 @@ def extrinsics_to_view(extrinsics: torch_.Tensor) -> torch_.Tensor:
 
 ## Returns
     (Tensor): [..., 4, 4] OpenGL view matrix"""
-    utils3d.torch.transforms.extrinsics_to_view
+    utils3d_moge.torch.transforms.extrinsics_to_view
 
 @overload
 def view_to_extrinsics(view: torch_.Tensor) -> torch_.Tensor:
@@ -2955,7 +2955,7 @@ def view_to_extrinsics(view: torch_.Tensor) -> torch_.Tensor:
 
 ## Returns
     (Tensor): [..., 4, 4] OpenCV camera extrinsics matrix"""
-    utils3d.torch.transforms.view_to_extrinsics
+    utils3d_moge.torch.transforms.view_to_extrinsics
 
 @overload
 def normalize_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], pixel_convention: Literal['integer-corner', 'integer-center'] = 'integer-center') -> torch_.Tensor:
@@ -2970,7 +2970,7 @@ def normalize_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.Nu
 
 ## Returns
     (Tensor): [..., 3, 3] normalized camera intrinsics"""
-    utils3d.torch.transforms.normalize_intrinsics
+    utils3d_moge.torch.transforms.normalize_intrinsics
 
 @overload
 def denormalize_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], pixel_convention: Literal['integer-center', 'integer-corner'] = 'integer-center') -> torch_.Tensor:
@@ -2985,7 +2985,7 @@ def denormalize_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.
 
 ## Returns
     (Tensor): [..., 3, 3] denormalized camera intrinsics in pixel space"""
-    utils3d.torch.transforms.denormalize_intrinsics
+    utils3d_moge.torch.transforms.denormalize_intrinsics
 
 @overload
 def crop_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], cropped_top: Union[numbers.Number, torch_.Tensor], cropped_left: Union[numbers.Number, torch_.Tensor], cropped_height: Union[numbers.Number, torch_.Tensor], cropped_width: Union[numbers.Number, torch_.Tensor]) -> torch_.Tensor:
@@ -3002,7 +3002,7 @@ def crop_intrinsics(intrinsics: torch_.Tensor, size: Union[Tuple[numbers.Number,
 
 ## Returns
     (Tensor): (..., 3, 3) cropped camera intrinsics"""
-    utils3d.torch.transforms.crop_intrinsics
+    utils3d_moge.torch.transforms.crop_intrinsics
 
 @overload
 def pixel_to_uv(pixel: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], pixel_convention: Literal['integer-corner', 'integer-center'] = 'integer-center') -> torch_.Tensor:
@@ -3015,7 +3015,7 @@ def pixel_to_uv(pixel: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.
 
 ## Returns
     (Tensor): `(..., 2)` uv coordinrates"""
-    utils3d.torch.transforms.pixel_to_uv
+    utils3d_moge.torch.transforms.pixel_to_uv
 
 @overload
 def pixel_to_ndc(pixel: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], pixel_convention: Literal['integer-corner', 'integer-center'] = 'integer-center') -> torch_.Tensor:
@@ -3030,7 +3030,7 @@ def pixel_to_ndc(pixel: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers
 
 ## Returns
     (Tensor): `(..., 2)` ndc coordinrates, the range is (-1, 1)"""
-    utils3d.torch.transforms.pixel_to_ndc
+    utils3d_moge.torch.transforms.pixel_to_ndc
 
 @overload
 def uv_to_pixel(uv: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Number], torch_.Tensor], pixel_convention: Literal['integer-corner', 'integer-center'] = 'integer-center') -> torch_.Tensor:
@@ -3045,7 +3045,7 @@ def uv_to_pixel(uv: torch_.Tensor, size: Union[Tuple[numbers.Number, numbers.Num
 
 ## Returns
     (Tensor): `(..., 2)` pixel coordinrates"""
-    utils3d.torch.transforms.uv_to_pixel
+    utils3d_moge.torch.transforms.uv_to_pixel
 
 @overload
 def depth_linear_to_buffer(depth: torch_.Tensor, near: Union[float, torch_.Tensor], far: Union[float, torch_.Tensor]) -> torch_.Tensor:
@@ -3058,7 +3058,7 @@ def depth_linear_to_buffer(depth: torch_.Tensor, near: Union[float, torch_.Tenso
 
 ## Returns
     (Tensor): [..., 1] depth value in screen space, value ranging in [0, 1]"""
-    utils3d.torch.transforms.depth_linear_to_buffer
+    utils3d_moge.torch.transforms.depth_linear_to_buffer
 
 @overload
 def depth_buffer_to_linear(depth: torch_.Tensor, near: Union[float, torch_.Tensor], far: Union[float, torch_.Tensor]) -> torch_.Tensor:
@@ -3071,7 +3071,7 @@ def depth_buffer_to_linear(depth: torch_.Tensor, near: Union[float, torch_.Tenso
 
 ## Returns
     (Tensor): [...] linear depth"""
-    utils3d.torch.transforms.depth_buffer_to_linear
+    utils3d_moge.torch.transforms.depth_buffer_to_linear
 
 @overload
 def project_gl(points: torch_.Tensor, projection: torch_.Tensor, view: torch_.Tensor = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3087,7 +3087,7 @@ def project_gl(points: torch_.Tensor, projection: torch_.Tensor, view: torch_.Te
     scr_coord (Tensor): [..., N, 3] screen space coordinates, value ranging in [0, 1].
         The origin (0., 0., 0.) is corresponding to the left & bottom & nearest
     linear_depth (Tensor): [..., N] linear depth"""
-    utils3d.torch.transforms.project_gl
+    utils3d_moge.torch.transforms.project_gl
 
 @overload
 def project_cv(points: torch_.Tensor, intrinsics: torch_.Tensor, extrinsics: Optional[torch_.Tensor] = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3102,7 +3102,7 @@ def project_cv(points: torch_.Tensor, intrinsics: torch_.Tensor, extrinsics: Opt
     uv_coord (Tensor): [..., N, 2] uv coordinates, value ranging in [0, 1].
         The origin (0., 0.) is corresponding to the left & top
     linear_depth (Tensor): [..., N] linear depth"""
-    utils3d.torch.transforms.project_cv
+    utils3d_moge.torch.transforms.project_cv
 
 @overload
 def unproject_gl(uv: torch_.Tensor, depth: torch_.Tensor, projection: torch_.Tensor, view: Optional[torch_.Tensor] = None) -> torch_.Tensor:
@@ -3117,7 +3117,7 @@ def unproject_gl(uv: torch_.Tensor, depth: torch_.Tensor, projection: torch_.Ten
     
 ## Returns
     points (Tensor): (..., N, 3) 3d points"""
-    utils3d.torch.transforms.unproject_gl
+    utils3d_moge.torch.transforms.unproject_gl
 
 @overload
 def unproject_cv(uv: torch_.Tensor, depth: torch_.Tensor, intrinsics: torch_.Tensor, extrinsics: torch_.Tensor = None) -> torch_.Tensor:
@@ -3132,7 +3132,7 @@ def unproject_cv(uv: torch_.Tensor, depth: torch_.Tensor, intrinsics: torch_.Ten
 
 ## Returns
     points (Tensor): [..., N, 3] 3d points"""
-    utils3d.torch.transforms.unproject_cv
+    utils3d_moge.torch.transforms.unproject_cv
 
 @overload
 def project(points: torch_.Tensor, *, intrinsics: Optional[torch_.Tensor] = None, extrinsics: Optional[torch_.Tensor] = None, view: Optional[torch_.Tensor] = None, projection: Optional[torch_.Tensor] = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3156,7 +3156,7 @@ def project(points: torch_.Tensor, *, intrinsics: Optional[torch_.Tensor] = None
 - `depth`: (..., N) linear depth values, where `depth > 0` is visible.
     - For OpenCV convention, it is the Z coordinate in camera space.
     - For OpenGL convention, it is the -Z coordinate in camera space."""
-    utils3d.torch.transforms.project
+    utils3d_moge.torch.transforms.project
 
 @overload
 def unproject(uv: torch_.Tensor, depth: Optional[torch_.Tensor], *, intrinsics: Optional[torch_.Tensor] = None, extrinsics: Optional[torch_.Tensor] = None, projection: Optional[torch_.Tensor] = None, view: Optional[torch_.Tensor] = None) -> torch_.Tensor:
@@ -3180,17 +3180,17 @@ def unproject(uv: torch_.Tensor, depth: Optional[torch_.Tensor], *, intrinsics: 
 ## Returns
 
 - `points`: (..., N, 3) 3D world-space points"""
-    utils3d.torch.transforms.unproject
+    utils3d_moge.torch.transforms.unproject
 
 @overload
 def skew_symmetric(v: torch_.Tensor):
     """Skew symmetric matrix from a 3D vector"""
-    utils3d.torch.transforms.skew_symmetric
+    utils3d_moge.torch.transforms.skew_symmetric
 
 @overload
 def rotation_matrix_from_vectors(v1: torch_.Tensor, v2: torch_.Tensor):
     """Rotation matrix that rotates v1 to v2"""
-    utils3d.torch.transforms.rotation_matrix_from_vectors
+    utils3d_moge.torch.transforms.rotation_matrix_from_vectors
 
 @overload
 def euler_axis_angle_rotation(axis: str, angle: torch_.Tensor) -> torch_.Tensor:
@@ -3203,7 +3203,7 @@ of which Euler angles describe, for each value of the angle given.
 
 ## Returns
     Rotation matrices as tensor of shape (..., 3, 3)."""
-    utils3d.torch.transforms.euler_axis_angle_rotation
+    utils3d_moge.torch.transforms.euler_axis_angle_rotation
 
 @overload
 def euler_angles_to_matrix(euler_angles: torch_.Tensor, convention: str = 'XYZ') -> torch_.Tensor:
@@ -3215,7 +3215,7 @@ def euler_angles_to_matrix(euler_angles: torch_.Tensor, convention: str = 'XYZ')
 
 ## Returns
     Rotation matrices as tensor of shape (..., 3, 3)."""
-    utils3d.torch.transforms.euler_angles_to_matrix
+    utils3d_moge.torch.transforms.euler_angles_to_matrix
 
 @overload
 def matrix_to_euler_angles(matrix: torch_.Tensor, convention: str) -> torch_.Tensor:
@@ -3228,7 +3228,7 @@ NOTE: The composition order eg. `XYZ` means `Rz * Ry * Rx` (like blender), inste
 
 ## Returns
     Euler angles in radians as tensor of shape (..., 3), in the order of XYZ (like blender), instead of convention (like pytorch3d)"""
-    utils3d.torch.transforms.matrix_to_euler_angles
+    utils3d_moge.torch.transforms.matrix_to_euler_angles
 
 @overload
 def matrix_to_quaternion(rot_mat: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3239,7 +3239,7 @@ def matrix_to_quaternion(rot_mat: torch_.Tensor, eps: float = 1e-12) -> torch_.T
 
 ## Returns
     Tensor: shape (..., 4), the quaternions corresponding to the given rotation matrices"""
-    utils3d.torch.transforms.matrix_to_quaternion
+    utils3d_moge.torch.transforms.matrix_to_quaternion
 
 @overload
 def quaternion_to_matrix(quaternion: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3250,7 +3250,7 @@ def quaternion_to_matrix(quaternion: torch_.Tensor, eps: float = 1e-12) -> torch
 
 ## Returns
     Tensor: shape (..., 3, 3), the rotation matrices corresponding to the given quaternions"""
-    utils3d.torch.transforms.quaternion_to_matrix
+    utils3d_moge.torch.transforms.quaternion_to_matrix
 
 @overload
 def quaternion_multiply(q1: torch_.Tensor, q2: torch_.Tensor) -> torch_.Tensor:
@@ -3264,7 +3264,7 @@ Parameters
 Returns
 ----
     Tensor: shape (..., 4), the product of the two quaternions"""
-    utils3d.torch.transforms.quaternion_multiply
+    utils3d_moge.torch.transforms.quaternion_multiply
 
 @overload
 def quaternion_inverse(quaternion: torch_.Tensor) -> torch_.Tensor:
@@ -3277,7 +3277,7 @@ Parameters
 Returns
 ----
     Tensor: shape (..., 4), no normalization applied. It depends on the input quaternion."""
-    utils3d.torch.transforms.quaternion_inverse
+    utils3d_moge.torch.transforms.quaternion_inverse
 
 @overload
 def quaternion_normalize(quaternion: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3290,7 +3290,7 @@ Parameters
 Returns
 ----
     Tensor: shape (..., 4), the normalized quaternions with unit length and positive w component"""
-    utils3d.torch.transforms.quaternion_normalize
+    utils3d_moge.torch.transforms.quaternion_normalize
 
 @overload
 def matrix_to_axis_angle(rot_mat: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3301,7 +3301,7 @@ def matrix_to_axis_angle(rot_mat: torch_.Tensor, eps: float = 1e-12) -> torch_.T
 
 ## Returns
     Tensor: shape (..., 3), the axis-angle vectors corresponding to the given rotation matrices"""
-    utils3d.torch.transforms.matrix_to_axis_angle
+    utils3d_moge.torch.transforms.matrix_to_axis_angle
 
 @overload
 def axis_angle_to_matrix(axis_angle: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3312,7 +3312,7 @@ def axis_angle_to_matrix(axis_angle: torch_.Tensor, eps: float = 1e-12) -> torch
 
 ## Returns
     Tensor: shape (..., 3, 3) The rotation matrices for the given axis-angle parameters"""
-    utils3d.torch.transforms.axis_angle_to_matrix
+    utils3d_moge.torch.transforms.axis_angle_to_matrix
 
 @overload
 def axis_angle_to_quaternion(axis_angle: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3323,7 +3323,7 @@ def axis_angle_to_quaternion(axis_angle: torch_.Tensor, eps: float = 1e-12) -> t
 
 ## Returns
     Tensor: shape (..., 4) The quaternions for the given axis-angle parameters"""
-    utils3d.torch.transforms.axis_angle_to_quaternion
+    utils3d_moge.torch.transforms.axis_angle_to_quaternion
 
 @overload
 def quaternion_to_axis_angle(quaternion: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3334,7 +3334,7 @@ def quaternion_to_axis_angle(quaternion: torch_.Tensor, eps: float = 1e-12) -> t
 
 ## Returns
     Tensor: shape (..., 3), the axis-angle vectors corresponding to the given quaternions"""
-    utils3d.torch.transforms.quaternion_to_axis_angle
+    utils3d_moge.torch.transforms.quaternion_to_axis_angle
 
 @overload
 def make_affine_matrix(M: torch_.Tensor, t: torch_.Tensor):
@@ -3346,7 +3346,7 @@ def make_affine_matrix(M: torch_.Tensor, t: torch_.Tensor):
 
 ## Returns
     Tensor: [..., D + 1, D + 1] affine transformation matrix"""
-    utils3d.torch.transforms.make_affine_matrix
+    utils3d_moge.torch.transforms.make_affine_matrix
 
 @overload
 def random_rotation_matrix(*size: int, dtype=torch_.float32, device: torch_.device = None) -> torch_.Tensor:
@@ -3357,7 +3357,7 @@ def random_rotation_matrix(*size: int, dtype=torch_.float32, device: torch_.devi
 
 ## Returns
     Tensor: `(*size, 3, 3)` random rotation matrix."""
-    utils3d.torch.transforms.random_rotation_matrix
+    utils3d_moge.torch.transforms.random_rotation_matrix
 
 @overload
 def lerp(v1: torch_.Tensor, v2: torch_.Tensor, t: torch_.Tensor) -> torch_.Tensor:
@@ -3370,7 +3370,7 @@ def lerp(v1: torch_.Tensor, v2: torch_.Tensor, t: torch_.Tensor) -> torch_.Tenso
 
 ## Returns
     Tensor: `(..., N, D)` interpolated vector"""
-    utils3d.torch.transforms.lerp
+    utils3d_moge.torch.transforms.lerp
 
 @overload
 def slerp(v1: torch_.Tensor, v2: torch_.Tensor, t: torch_.Tensor, eps: float = 1e-12) -> torch_.Tensor:
@@ -3383,7 +3383,7 @@ def slerp(v1: torch_.Tensor, v2: torch_.Tensor, t: torch_.Tensor, eps: float = 1
 
 ## Returns
     Tensor: `(..., N, D)` interpolated unit vector"""
-    utils3d.torch.transforms.slerp
+    utils3d_moge.torch.transforms.slerp
 
 @overload
 def slerp_rotation_matrix(R1: torch_.Tensor, R2: torch_.Tensor, t: Union[numbers.Number, torch_.Tensor]) -> torch_.Tensor:
@@ -3396,7 +3396,7 @@ def slerp_rotation_matrix(R1: torch_.Tensor, R2: torch_.Tensor, t: Union[numbers
 
 ## Returns
     Tensor: shape (..., N, 3, 3), the interpolated rotation matrix"""
-    utils3d.torch.transforms.slerp_rotation_matrix
+    utils3d_moge.torch.transforms.slerp_rotation_matrix
 
 @overload
 def interpolate_se3_matrix(T1: torch_.Tensor, T2: torch_.Tensor, t: torch_.Tensor):
@@ -3411,7 +3411,7 @@ def interpolate_se3_matrix(T1: torch_.Tensor, T2: torch_.Tensor, t: torch_.Tenso
 
 ## Returns
     Tensor: (..., N, 4, 4) interpolated SE(3) matrix"""
-    utils3d.torch.transforms.interpolate_se3_matrix
+    utils3d_moge.torch.transforms.interpolate_se3_matrix
 
 @overload
 def extrinsics_to_essential(extrinsics: torch_.Tensor):
@@ -3422,7 +3422,7 @@ def extrinsics_to_essential(extrinsics: torch_.Tensor):
 
 ## Returns
     (Tensor): [..., 3, 3] essential matrix"""
-    utils3d.torch.transforms.extrinsics_to_essential
+    utils3d_moge.torch.transforms.extrinsics_to_essential
 
 @overload
 def rotation_matrix_2d(theta: Union[float, torch_.Tensor]):
@@ -3433,7 +3433,7 @@ def rotation_matrix_2d(theta: Union[float, torch_.Tensor]):
 
 ## Returns
     (Tensor): (..., 2, 2) rotation matrix"""
-    utils3d.torch.transforms.rotation_matrix_2d
+    utils3d_moge.torch.transforms.rotation_matrix_2d
 
 @overload
 def rotate_2d(theta: Union[float, torch_.Tensor], center: torch_.Tensor = None):
@@ -3449,7 +3449,7 @@ def rotate_2d(theta: Union[float, torch_.Tensor], center: torch_.Tensor = None):
     
 ## Returns
     (Tensor): (..., 3, 3) transformation matrix"""
-    utils3d.torch.transforms.rotate_2d
+    utils3d_moge.torch.transforms.rotate_2d
 
 @overload
 def translate_2d(translation: torch_.Tensor):
@@ -3464,7 +3464,7 @@ def translate_2d(translation: torch_.Tensor):
 
 ## Returns
     (Tensor): (..., 3, 3) transformation matrix"""
-    utils3d.torch.transforms.translate_2d
+    utils3d_moge.torch.transforms.translate_2d
 
 @overload
 def scale_2d(scale: Union[float, torch_.Tensor], center: torch_.Tensor = None):
@@ -3480,7 +3480,7 @@ def scale_2d(scale: Union[float, torch_.Tensor], center: torch_.Tensor = None):
 
 ## Returns
     (Tensor): (..., 3, 3) transformation matrix"""
-    utils3d.torch.transforms.scale_2d
+    utils3d_moge.torch.transforms.scale_2d
 
 @overload
 def transform_points(x: torch_.Tensor, *Ts: torch_.Tensor) -> torch_.Tensor:
@@ -3517,7 +3517,7 @@ It is like `(Tn @ ... @ T2 @ T1 @ x[:, None]).squeeze(0)`, but:
     ```
     y = transform(x_3, T1_4x4, T2_3x4, T3_3x4)
     ```"""
-    utils3d.torch.transforms.transform_points
+    utils3d_moge.torch.transforms.transform_points
 
 @overload
 def angle_between(v1: torch_.Tensor, v2: torch_.Tensor, eps: float = 1e-08) -> torch_.Tensor:
@@ -3531,13 +3531,13 @@ Better precision than using the arccos dot product directly.
 
 ## Returns
 `angle`: Tensor, shape (...): the angle between the two vectors."""
-    utils3d.torch.transforms.angle_between
+    utils3d_moge.torch.transforms.angle_between
 
 @overload
 def kabsch(cov: torch_.Tensor, eps: float = 1e-12):
     """Backward gradients friendly Kabsch method (compute rotation from input covarience matrix).
     """
-    utils3d.torch.pose.kabsch
+    utils3d_moge.torch.pose.kabsch
 
 @overload
 def umeyama(cov_yx: torch_.Tensor, cov_xx: Optional[torch_.Tensor] = None, cov_yy: Optional[torch_.Tensor] = None, mean_x: Optional[torch_.Tensor] = None, mean_y: Optional[torch_.Tensor] = None, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -3568,7 +3568,7 @@ Returns
 - `s`: (...) scale factor. None if both cov_xx and cov_yy are None. 
 - `R`: (..., 3, 3) rotation matrix.
 - `t`: (..., 3) translation vector. None if mean_x or mean_y is None."""
-    utils3d.torch.pose.umeyama
+    utils3d_moge.torch.pose.umeyama
 
 @overload
 def affine_umeyama(cov_yx: torch_.Tensor, cov_xx: torch_.Tensor, cov_yy: torch_.Tensor, mean_x: torch_.Tensor, mean_y: torch_.Tensor, lam: float = 0.01, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3598,7 +3598,7 @@ Returns
 ----
 - `A`: (..., 3, 3) affine transformation matrix.
 - `t`: (..., 3) translation vector."""
-    utils3d.torch.pose.affine_umeyama
+    utils3d_moge.torch.pose.affine_umeyama
 
 @overload
 def solve_pose(p: torch_.Tensor, q: torch_.Tensor, w: Optional[torch_.Tensor] = None, sigma: Optional[torch_.Tensor] = None, *, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01, eps: float = 1e-12) -> torch_.Tensor:
@@ -3623,7 +3623,7 @@ Parameters
 Returns
 ----
 - `pose`: (..., 4, 4) transformations matrix from p to q."""
-    utils3d.torch.pose.solve_pose
+    utils3d_moge.torch.pose.solve_pose
 
 @overload
 def solve_pose_ransac(p: torch_.Tensor, q: torch_.Tensor, w: Optional[torch_.Tensor] = None, sigma: Optional[torch_.Tensor] = None, *, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', threshold: Union[float, torch_.Tensor] = 0.05, num_samples: int = 32, sample_size: Optional[int] = None, lam: float = 0.01, eps: float = 1e-12, generator: Optional[torch_._C.Generator] = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3663,7 +3663,7 @@ Returns
 ----
 - `pose`: (..., 4, 4) transformations matrix from p to q.
 - `inliers`: (..., N) boolean mask of inliers w.r.t. the returned pose."""
-    utils3d.torch.pose.solve_pose_ransac
+    utils3d_moge.torch.pose.solve_pose_ransac
 
 @overload
 def segment_solve_pose(p: torch_.Tensor, q: torch_.Tensor, w: Optional[torch_.Tensor] = None, sigma: Optional[torch_.Tensor] = None, *, offsets: torch_.Tensor, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01, eps: float = 1e-12) -> torch_.Tensor:
@@ -3688,7 +3688,7 @@ Parameters
 Returns
 ----
 - `pose`: (S, 4, 4) transformations matrix from p to q."""
-    utils3d.torch.pose.segment_solve_pose
+    utils3d_moge.torch.pose.segment_solve_pose
 
 @overload
 def solve_poses_sequential(trajectories: torch_.Tensor, weights: Optional[torch_.Tensor] = None, noise_scales: Optional[torch_.Tensor] = None, *, accum: Optional[Tuple[torch_.Tensor, ...]] = None, min_valid_size: int = 3, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor, Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor], torch_.Tensor, torch_.Tensor, Tuple[torch_.Tensor, ...]]:
@@ -3717,7 +3717,7 @@ Returns
 - `canonical_points`: (..., N, 3) canonical points.
 - `err`: (..., N) per-point RMS error over all time.
 - `accum`: per-point accumulated statistics. Pass it to the next call for incremental solving."""
-    utils3d.torch.pose.solve_poses_sequential
+    utils3d_moge.torch.pose.solve_poses_sequential
 
 @overload
 def segment_solve_poses_sequential(trajectories: torch_.Tensor, weights: Optional[torch_.Tensor] = None, offsets: torch_.Tensor = None, noise_scales: Optional[torch_.Tensor] = None, *, accum: Optional[Tuple[torch_.Tensor, ...]] = None, min_valid_size: int = 3, mode: Literal['rigid', 'similar', 'affine'] = 'rigid', lam: float = 0.01, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor, Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor], torch_.Tensor, torch_.Tensor, Tuple[torch_.Tensor, ...]]:
@@ -3744,7 +3744,7 @@ Returns
 - `canonical_points`: (N, 3) canonical points.
 - `err`: (N,) per-point RMS error over all time.
 - `accum`: per-point accumulated statistics for incremental solving."""
-    utils3d.torch.pose.segment_solve_poses_sequential
+    utils3d_moge.torch.pose.segment_solve_poses_sequential
 
 @overload
 def pose_graph_edge_moments(x: torch_.Tensor, y: torch_.Tensor, w: Optional[torch_.Tensor] = None, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -3778,7 +3778,7 @@ Returns
 - `mean_y`: (..., 3) weighted centroid of `dst`.
 - `w`: (...,) total correspondence weight per edge (the per-edge sum of the input `w`; translation
     information)."""
-    utils3d.torch.pose.pose_graph_edge_moments
+    utils3d_moge.torch.pose.pose_graph_edge_moments
 
 @overload
 def segment_pose_graph_edge_moments(x: torch_.Tensor, y: torch_.Tensor, w: Optional[torch_.Tensor] = None, *, offsets: torch_.Tensor, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -3807,7 +3807,7 @@ Returns
 - `mean_y`: (E, 3) weighted centroid of `dst`.
 - `w`: (E,) total correspondence weight per edge (the per-edge sum of the input `w`; translation
     information)."""
-    utils3d.torch.pose.segment_pose_graph_edge_moments
+    utils3d_moge.torch.pose.segment_pose_graph_edge_moments
 
 @overload
 def pose_graph_optimization(num_nodes: int, edges: torch_.Tensor, cov_yx: torch_.Tensor, cov_xx: torch_.Tensor, cov_yy: torch_.Tensor, mean_x: torch_.Tensor, mean_y: torch_.Tensor, w: torch_.Tensor, edge_weights: Optional[torch_.Tensor] = None, *, mode: Literal['rigid', 'similar'] = 'rigid', niter: int = 10, eps: float = 1e-12) -> torch_.Tensor:
@@ -3853,7 +3853,7 @@ Returns
     `relative[i->j] ≈ poses_global[j] @ poses_global[i].inv()`, where `relative[i->j]` has rotation
     `polar(cov_yx)`, scale `sqrt(tr(cov_yy) / tr(cov_xx))` (similar mode) and translation
     `mean_y - s_ij R_ij @ mean_x`."""
-    utils3d.torch.pose.pose_graph_optimization
+    utils3d_moge.torch.pose.pose_graph_optimization
 
 @overload
 def pose_graph_optimization_gnc(num_nodes: int, edges: torch_.Tensor, cov_yx: torch_.Tensor, cov_xx: torch_.Tensor, cov_yy: torch_.Tensor, mean_x: torch_.Tensor, mean_y: torch_.Tensor, w: torch_.Tensor, edge_weights: Optional[torch_.Tensor] = None, *, mode: Literal['rigid', 'similar'] = 'rigid', threshold: float = 0.05, niter: int = 10, gnc_iters: int = 20, gnc_factor: float = 1.4, eps: float = 1e-12) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3905,7 +3905,7 @@ Returns
 - `weights`: (E,) GNC inlier weights in `[0, 1]` (independent of the input `edge_weights`). 1 marks a
     confident inlier, 0 an edge rejected as an outlier; intermediate values are still in the
     ambiguous band. Threshold this to classify edges."""
-    utils3d.torch.pose.pose_graph_optimization_gnc
+    utils3d_moge.torch.pose.pose_graph_optimization_gnc
 
 @overload
 def segment_roll(data: torch_.Tensor, offsets: torch_.Tensor, shift: int, dim: int = 0) -> torch_.Tensor:
@@ -3921,7 +3921,7 @@ Parameters
 Returns
 -------
 - `data`: (Tensor) the rolled data, same shape as input."""
-    utils3d.torch.segment_ops.segment_roll
+    utils3d_moge.torch.segment_ops.segment_roll
 
 @overload
 def segment_take(data: torch_.Tensor, offsets: torch_.Tensor, taking: torch_.Tensor, dim: int = 0) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3938,7 +3938,7 @@ Returns
 -------
 - `new_data`: (Tensor) the new segmented data.
 - `new_offsets`: (Tensor) shape `(K + 1,)` the offsets of the new segmented data. `K` is the number of taken segments."""
-    utils3d.torch.segment_ops.segment_take
+    utils3d_moge.torch.segment_ops.segment_take
 
 @overload
 def segment_concatenate(segments: Sequence[Tuple[torch_.Tensor, torch_.Tensor]], dim: int = 0) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3955,7 +3955,7 @@ Returns
 -------
 - `data`: (Tensor) shape `(..., sum(N_i), ...)` the concatenated data
 - `offsets`: (Tensor) shape `(M + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.torch.segment_ops.segment_concatenate
+    utils3d_moge.torch.segment_ops.segment_concatenate
 
 @overload
 def segment_concat(segments: Sequence[Tuple[torch_.Tensor, torch_.Tensor]], axis: int = 0) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3973,7 +3973,7 @@ Returns
 -------
 - `data`: (Tensor) shape `(N, *data_dims)` the concatenated data
 - `offsets`: (Tensor) shape `(M + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.torch.segment_ops.segment_concat
+    utils3d_moge.torch.segment_ops.segment_concat
 
 @overload
 def segment_chain(segments: Sequence[Tuple[torch_.Tensor, torch_.Tensor]], axis: int = 0) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -3990,7 +3990,7 @@ Returns
 -------
 - `data`: (Tensor) shape `(..., sum(N_i), ...)` the chain-concatenated data
 - `offsets`: (Tensor) shape `(sum(M_i) + 1,)` the offsets of the concatenated segmented data."""
-    utils3d.torch.segment_ops.segment_chain
+    utils3d_moge.torch.segment_ops.segment_chain
 
 @overload
 def segment_argmax(data: torch_.Tensor, offsets: torch_.Tensor, dim: int = 0) -> torch_.Tensor:
@@ -4007,7 +4007,7 @@ Returns
 - `argmax_indices`: (Tensor) shape `(..., M, ...)` the argmax indices of each segment along the first dimension.
 
 NOTE: If there are multiple maximum values in a segment, the index of the first one is returned. If a segment is empty, -1 is returned."""
-    utils3d.torch.segment_ops.segment_argmax
+    utils3d_moge.torch.segment_ops.segment_argmax
 
 @overload
 def segment_argmin(data: torch_.Tensor, offsets: torch_.Tensor, dim: int = 0) -> torch_.Tensor:
@@ -4023,7 +4023,7 @@ Returns
 - `argmin_indices`: (Tensor) shape `(..., M, ...)` the argmin indices of each segment along the first dimension.
 
 NOTE: If there are multiple minimum values in a segment, the index of the first one is returned. If a segment is empty, -1 is returned."""
-    utils3d.torch.segment_ops.segment_argmin
+    utils3d_moge.torch.segment_ops.segment_argmin
 
 @overload
 def segment_median(input: torch_.Tensor, offsets: torch_.Tensor, dim: int = 0) -> torch_.return_types.median:
@@ -4044,7 +4044,7 @@ Notes
 -----
 - If a segment has even length, the lower median is returned.
 - If a segment is empty or has negative length, the median value is undefined."""
-    utils3d.torch.segment_ops.segment_median
+    utils3d_moge.torch.segment_ops.segment_median
 
 @overload
 def segment_sum(input: torch_.Tensor, offsets: torch_.Tensor, dim: int = 0) -> torch_.Tensor:
@@ -4061,7 +4061,7 @@ Parameters
 Returns
 ----
 - `segment_sums`: (Tensor) shape `(..., M, ...)` the sum of each segment along the specified dimension."""
-    utils3d.torch.segment_ops.segment_sum
+    utils3d_moge.torch.segment_ops.segment_sum
 
 @overload
 def segment_cumsum(input: torch_.Tensor, offsets: torch_.Tensor, dim: int) -> torch_.Tensor:
@@ -4077,7 +4077,7 @@ Parameters
 Returns
 ----
 - `segment_sums`: (Tensor) shape `(..., N, ...)` the cumulative sum of each segment along the specified dimension."""
-    utils3d.torch.segment_ops.segment_cumsum
+    utils3d_moge.torch.segment_ops.segment_cumsum
 
 @overload
 def group_as_segments(labels: torch_.Tensor, data: Optional[torch_.Tensor] = None, return_inverse: bool = False, return_group_ids: bool = False) -> Tuple[torch_.Tensor, ...]:
@@ -4100,7 +4100,7 @@ Assuming there are `M` difference labels:
     i.e., `inverse_indices[i]` gives the position that `data[i]` goes to in the `grouped_data`.
 - `group_ids` (Tensor, optional): shape `(N,)`. The group id for each data point in the original order,
     i.e., `group_ids[i]` gives the group index that `data[i]` belongs to. """
-    utils3d.torch.segment_ops.group_as_segments
+    utils3d_moge.torch.segment_ops.group_as_segments
 
 @overload
 def segment_sort(input: torch_.Tensor, offsets: torch_.Tensor = None, descending: bool = False, dim: int = -1) -> torch_.return_types.sort:
@@ -4118,7 +4118,7 @@ Returns
 ----
 - `sorted`: (Tensor) shape `(..., N, ...)` the sorted data.
 - `indices`: (Tensor) shape `(..., N, ...)` the indices that would sort the data within each segment."""
-    utils3d.torch.segment_ops.segment_sort
+    utils3d_moge.torch.segment_ops.segment_sort
 
 @overload
 def segment_argsort(input: torch_.Tensor, offsets: torch_.Tensor, descending: bool = False, dim: int = -1) -> torch_.Tensor:
@@ -4134,7 +4134,7 @@ Parameters
 Returns
 ----
 - `sorted_indices`: (Tensor) shape `(..., N, ...)` the indices that would sort the data within each segment."""
-    utils3d.torch.segment_ops.segment_argsort
+    utils3d_moge.torch.segment_ops.segment_argsort
 
 @overload
 def segment_topk(input: torch_.Tensor, offsets: torch_.Tensor, k: Union[int, torch_.Tensor], largest: bool = True, dim: int = -1) -> Tuple[torch_.return_types.topk, torch_.Tensor]:
@@ -4158,7 +4158,7 @@ Returns
 Notes
 -----
 - If the length of a segment is less than k, the returns will contain all elements in that segment but fewer than k elements."""
-    utils3d.torch.segment_ops.segment_topk
+    utils3d_moge.torch.segment_ops.segment_topk
 
 @overload
 def stack_segments(input: torch_.Tensor, offsets: torch_.Tensor, max_length: int = None, padding_value: numbers.Number = 0, dim: int = 0) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -4177,7 +4177,7 @@ Returns
 - `stacked`: (Tensor) shape `(..., M, max_length, ...)` the stacked segments, where `max_length` is the maximum segment length.
 - `mask`: (Tensor) shape `(..., M, max_length)` boolean mask indicating valid entries in `stacked`.
 - `indices`: (Tensor) shape `(..., M, max_length)` the indices of the stacked entries in the original input."""
-    utils3d.torch.segment_ops.stack_segments
+    utils3d_moge.torch.segment_ops.stack_segments
 
 @overload
 def segment_multinomial(weights: torch_.Tensor, offsets: torch_.Tensor, num_samples: torch_.Tensor, eps: float = 1e-12, replacement: bool = False) -> torch_.LongTensor:
@@ -4195,7 +4195,7 @@ Returns
 ----
 - `sampled_indices`: (LongTensor) shape `(tot_samples,)` the sampled indices from each segment.
 - `offsets`: (LongTensor) shape `(M + 1,)` the offsets of the sampled indices for each segment."""
-    utils3d.torch.segment_ops.segment_multinomial
+    utils3d_moge.torch.segment_ops.segment_multinomial
 
 @overload
 def segment_combinations(input: torch_.Tensor, offsets: torch_.Tensor, r: int = 2, with_replacement: bool = False) -> torch_.Tensor:
@@ -4216,7 +4216,7 @@ Returns
 Notes
 ----
 - The result may contain zero-length segments if a segment has less than `r` elements."""
-    utils3d.torch.segment_ops.segment_combinations
+    utils3d_moge.torch.segment_ops.segment_combinations
 
 @overload
 def segment_searchsorted(sorted_sequence: torch_.Tensor, offsets: torch_.Tensor, input: torch_.Tensor, segment_ids: torch_.Tensor, side: Literal['left', 'right'] = 'left') -> torch_.Tensor:
@@ -4231,7 +4231,7 @@ Parameters
 
 Returns
 - `indices: Tensor` of shape (..., Q), the insertion indices for each value in `input` within its corresponding segment in `sorted_sequence`."""
-    utils3d.torch.segment_ops.segment_searchsorted
+    utils3d_moge.torch.segment_ops.segment_searchsorted
 
 @overload
 def triangulate_mesh(faces: torch_.Tensor, vertices: torch_.Tensor = None, method: Literal['fan', 'strip', 'diagonal'] = 'fan') -> torch_.Tensor:
@@ -4246,7 +4246,7 @@ def triangulate_mesh(faces: torch_.Tensor, vertices: torch_.Tensor = None, metho
 
 ## Returns
     (Tensor): [L * (P - 2), 3] triangular faces"""
-    utils3d.torch.mesh.triangulate_mesh
+    utils3d_moge.torch.mesh.triangulate_mesh
 
 @overload
 def compute_face_corner_angles(vertices: torch_.Tensor, faces: Optional[torch_.Tensor] = None) -> torch_.Tensor:
@@ -4258,7 +4258,7 @@ def compute_face_corner_angles(vertices: torch_.Tensor, faces: Optional[torch_.T
 
 ## Returns
 - `angles` (Tensor): `(..., F, P)` face corner angles"""
-    utils3d.torch.mesh.compute_face_corner_angles
+    utils3d_moge.torch.mesh.compute_face_corner_angles
 
 @overload
 def compute_face_corner_normals(vertices: torch_.Tensor, faces: Optional[torch_.Tensor] = None, normalize: bool = True) -> torch_.Tensor:
@@ -4271,7 +4271,7 @@ def compute_face_corner_normals(vertices: torch_.Tensor, faces: Optional[torch_.
 
 ## Returns
 - `normals` (Tensor): (..., F, P, 3) face corner normals"""
-    utils3d.torch.mesh.compute_face_corner_normals
+    utils3d_moge.torch.mesh.compute_face_corner_normals
 
 @overload
 def compute_face_corner_tangents(vertices: torch_.Tensor, uv: torch_.Tensor, faces_vertices: Optional[torch_.Tensor] = None, faces_uv: Optional[torch_.Tensor] = None, normalize: bool = True) -> torch_.Tensor:
@@ -4288,7 +4288,7 @@ s
     - `tangents` (Tensor): `(..., F, P, 3, 2)` face corner tangents (and bitangents), 
         where the last dimension represents the tangent and bitangent vectors.
     """
-    utils3d.torch.mesh.compute_face_corner_tangents
+    utils3d_moge.torch.mesh.compute_face_corner_tangents
 
 @overload
 def compute_face_normals(vertices: torch_.Tensor, faces: Optional[torch_.Tensor] = None) -> torch_.Tensor:
@@ -4300,7 +4300,7 @@ def compute_face_normals(vertices: torch_.Tensor, faces: Optional[torch_.Tensor]
 
 ## Returns
 - `normals` (Tensor): `(..., F, 3)` face normals. Always normalized."""
-    utils3d.torch.mesh.compute_face_normals
+    utils3d_moge.torch.mesh.compute_face_normals
 
 @overload
 def compute_face_tangents(vertices: torch_.Tensor, uv: torch_.Tensor, faces_vertices: Optional[torch_.Tensor] = None, faces_uv: Optional[torch_.Tensor] = None, normalize: bool = True) -> torch_.Tensor:
@@ -4315,7 +4315,7 @@ def compute_face_tangents(vertices: torch_.Tensor, uv: torch_.Tensor, faces_vert
 ## Returns
 - `tangents` (Tensor): `(..., F, 3, 2)` face corner tangents (and bitangents), 
     where the last dimension represents the tangent and bitangent vectors."""
-    utils3d.torch.mesh.compute_face_tangents
+    utils3d_moge.torch.mesh.compute_face_tangents
 
 @overload
 def mesh_edges(faces: torch_.Tensor, return_face2edge: bool = False, return_edge2face: bool = False, return_counts: bool = False) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -4339,7 +4339,7 @@ If `return_face2edge`, `return_edge2face`, `return_opposite_edge`, or `return_co
     - `(F, E)` if input `faces` is a sparse csr array
 - `edge2face` (Tensor): `(E, F)` binary sparse CSR matrix of edge to face.
 - `counts` (Tensor): `(E,)` counts of each edge"""
-    utils3d.torch.mesh.mesh_edges
+    utils3d_moge.torch.mesh.mesh_edges
 
 @overload
 def mesh_half_edges(faces: torch_.Tensor, return_face2edge: bool = False, return_edge2face: bool = False, return_twin: bool = False, return_next: bool = False, return_prev: bool = False, return_counts: bool = False) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor, torch_.Tensor]:
@@ -4371,7 +4371,7 @@ If `return_face2edge`, `return_edge2face`, `return_opposite_edge`, or `return_co
 - `counts` (Tensor): `(E,)` counts of each half edge
 
 NOTE: If the mesh is not manifold, `twin`, `next`, and `prev` can point to arbitrary one of the candidates."""
-    utils3d.torch.mesh.mesh_half_edges
+    utils3d_moge.torch.mesh.mesh_half_edges
 
 @overload
 def mesh_dual_graph(faces: torch_.Tensor) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4383,7 +4383,7 @@ def mesh_dual_graph(faces: torch_.Tensor) -> Tuple[torch_.Tensor, torch_.Tensor]
 
 ## Returns
 - `dual_graph` (Tensor): `(F, F)` binary sparse CSR matrix. Adjacency matrix of the dual graph."""
-    utils3d.torch.mesh.mesh_dual_graph
+    utils3d_moge.torch.mesh.mesh_dual_graph
 
 @overload
 def mesh_connected_components(faces: torch_.Tensor, num_vertices: Optional[int] = None) -> List[torch_.Tensor]:
@@ -4403,7 +4403,7 @@ If `num_vertices` is given, return:
 If `num_vertices` is None, return:
 - `vertices_ids` (Tensor): (N,) vertex indices that are in the edges
 - `labels` (Tensor): (N,) component labels corresponding to `vertices_ids`"""
-    utils3d.torch.mesh.mesh_connected_components
+    utils3d_moge.torch.mesh.mesh_connected_components
 
 @overload
 def graph_connected_components(edges: torch_.Tensor, num_vertices: Optional[int] = None) -> Union[torch_.Tensor, Tuple[torch_.Tensor, torch_.Tensor]]:
@@ -4420,7 +4420,7 @@ If `num_vertices` is given, return:
 If `num_vertices` is None, return:
 - `vertices_ids` (Tensor): (N,) vertex indices that are in the edges
 - `labels` (Tensor): (N,) component labels corresponding to `vertices_ids`"""
-    utils3d.torch.mesh.graph_connected_components
+    utils3d_moge.torch.mesh.graph_connected_components
 
 @overload
 def compute_boundaries(faces: torch_.Tensor, edges: torch_.Tensor = None, face2edge: torch_.Tensor = None, edge_degrees: torch_.Tensor = None) -> Tuple[List[torch_.Tensor], List[torch_.Tensor]]:
@@ -4435,7 +4435,7 @@ def compute_boundaries(faces: torch_.Tensor, edges: torch_.Tensor = None, face2e
 ## Returns
     boundary_edge_indices (List[Tensor]): list of boundary edge indices
     boundary_face_indices (List[Tensor]): list of boundary face indices"""
-    utils3d.torch.mesh.compute_boundaries
+    utils3d_moge.torch.mesh.compute_boundaries
 
 @overload
 def remove_unused_vertices(faces: torch_.Tensor, *vertice_attrs, return_indices: bool = False) -> Tuple[torch_.Tensor, ...]:
@@ -4450,7 +4450,7 @@ Unreferenced vertices are removed, and the face indices are updated accordingly.
     faces (Tensor): [T, P] face indices
     *vertice_attrs: vertex attributes
     indices (Tensor, optional): [N] indices of vertices that are kept. Defaults to None."""
-    utils3d.torch.mesh.remove_unused_vertices
+    utils3d_moge.torch.mesh.remove_unused_vertices
 
 @overload
 def remove_corrupted_faces(faces: torch_.Tensor) -> torch_.Tensor:
@@ -4461,7 +4461,7 @@ def remove_corrupted_faces(faces: torch_.Tensor) -> torch_.Tensor:
 
 ## Returns
     Tensor: [F_reduced, 3] face indices"""
-    utils3d.torch.mesh.remove_corrupted_faces
+    utils3d_moge.torch.mesh.remove_corrupted_faces
 
 @overload
 def remove_isolated_pieces(vertices: torch_.Tensor, faces: torch_.Tensor, connected_components: List[torch_.Tensor] = None, thresh_num_faces: int = None, thresh_radius: float = None, thresh_boundary_ratio: float = None, remove_unreferenced: bool = True) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4480,7 +4480,7 @@ If no face is left, will return the largest connected component.
 ## Returns
     vertices (Tensor): [N_, 3] 3-dimensional vertices
     faces (Tensor): [T, 3] triangular face indices"""
-    utils3d.torch.mesh.remove_isolated_pieces
+    utils3d_moge.torch.mesh.remove_isolated_pieces
 
 @overload
 def merge_duplicate_vertices(vertices: torch_.Tensor, faces: torch_.Tensor, tol: float = 1e-06) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4495,7 +4495,7 @@ Duplicate vertices are merged by selecte one of them, and the face indices are u
 ## Returns
     vertices (Tensor): [N_, 3] 3-dimensional vertices
     faces (Tensor): [T, 3] triangular face indices"""
-    utils3d.torch.mesh.merge_duplicate_vertices
+    utils3d_moge.torch.mesh.merge_duplicate_vertices
 
 @overload
 def subdivide_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, n: int = 1) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4510,7 +4510,7 @@ NOTE: All original vertices are kept, and new vertices are appended to the end o
 ## Returns
     vertices (Tensor): [N_, 3] subdivided 3-dimensional vertices
     faces (Tensor): [4 * T, 3] subdivided triangular face indices"""
-    utils3d.torch.mesh.subdivide_mesh
+    utils3d_moge.torch.mesh.subdivide_mesh
 
 @overload
 def compute_mesh_laplacian(vertices: torch_.Tensor, faces: torch_.Tensor, weight: str = 'uniform') -> torch_.Tensor:
@@ -4520,7 +4520,7 @@ def compute_mesh_laplacian(vertices: torch_.Tensor, faces: torch_.Tensor, weight
     vertices (Tensor): shape (..., N, 3)
     faces (Tensor): shape (T, 3)
     weight (str): 'uniform' or 'cotangent'"""
-    utils3d.torch.mesh.compute_mesh_laplacian
+    utils3d_moge.torch.mesh.compute_mesh_laplacian
 
 @overload
 def laplacian_smooth_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, weight: str = 'uniform', times: int = 5) -> torch_.Tensor:
@@ -4530,7 +4530,7 @@ def laplacian_smooth_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, weight:
     vertices (Tensor): shape (..., N, 3)
     faces (Tensor): shape (T, 3)
     weight (str): 'uniform' or 'cotangent'"""
-    utils3d.torch.mesh.laplacian_smooth_mesh
+    utils3d_moge.torch.mesh.laplacian_smooth_mesh
 
 @overload
 def taubin_smooth_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, lambda_: float = 0.5, mu_: float = -0.51) -> torch_.Tensor:
@@ -4544,13 +4544,13 @@ def taubin_smooth_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, lambda_: f
 
 ## Returns
     Tensor: _description_"""
-    utils3d.torch.mesh.taubin_smooth_mesh
+    utils3d_moge.torch.mesh.taubin_smooth_mesh
 
 @overload
 def laplacian_hc_smooth_mesh(vertices: torch_.Tensor, faces: torch_.Tensor, times: int = 5, alpha: float = 0.5, beta: float = 0.5, weight: str = 'uniform'):
     """HC algorithm from Improved Laplacian Smoothing of Noisy Surface Meshes by J.Vollmer et al.
     """
-    utils3d.torch.mesh.laplacian_hc_smooth_mesh
+    utils3d_moge.torch.mesh.laplacian_hc_smooth_mesh
 
 @overload
 def create_cube_mesh(tri: bool = False, device: Optional[torch_.device] = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4562,17 +4562,17 @@ def create_cube_mesh(tri: bool = False, device: Optional[torch_.device] = None) 
 ### Returns
     vertices (Tensor): shape (8, 3) float32
     faces (Tensor): shape (12, 3) int32"""
-    utils3d.torch.mesh.create_cube_mesh
+    utils3d_moge.torch.mesh.create_cube_mesh
 
 @overload
 def create_camera_frustum_mesh(extrinsics: torch_.Tensor, intrinsics: torch_.Tensor, depth: float = 1.0) -> Tuple[torch_.Tensor, torch_.Tensor, torch_.Tensor]:
     """Create a triangle mesh of camera frustum."""
-    utils3d.torch.mesh.create_camera_frustum_mesh
+    utils3d_moge.torch.mesh.create_camera_frustum_mesh
 
 @overload
 def create_icosahedron_mesh(device: Optional[torch_.device] = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
     """Create an icosahedron mesh of centered at origin."""
-    utils3d.torch.mesh.create_icosahedron_mesh
+    utils3d_moge.torch.mesh.create_icosahedron_mesh
 
 @overload
 def uv_map(*size: Union[int, Tuple[int, int]], top: float = 0.0, left: float = 0.0, bottom: float = 1.0, right: float = 1.0, dtype: torch_.dtype = torch_.float32, device: torch_.device = None) -> torch_.Tensor:
@@ -4597,7 +4597,7 @@ def uv_map(*size: Union[int, Tuple[int, int]], top: float = 0.0, left: float = 0
  [[0.05, 0.15], [0.15, 0.15], ..., [0.95, 0.15]],
   ...             ...                  ...
  [[0.05, 0.95], [0.15, 0.95], ..., [0.95, 0.95]]]"""
-    utils3d.torch.maps.uv_map
+    utils3d_moge.torch.maps.uv_map
 
 @overload
 def pixel_coord_map(*size: Union[int, Tuple[int, int]], top: int = 0, left: int = 0, convention: Literal['integer-center', 'integer-corner'] = 'integer-center', dtype: torch_.dtype = torch_.float32, device: torch_.device = None) -> torch_.Tensor:
@@ -4628,7 +4628,7 @@ def pixel_coord_map(*size: Union[int, Tuple[int, int]], top: int = 0, left: int 
  [[0.5, 1.5], [1.5, 1.5], ..., [9.5, 1.5]],
   ...             ...                  ...
 [[0.5, 9.5], [1.5, 9.5], ..., [9.5, 9.5]]]"""
-    utils3d.torch.maps.pixel_coord_map
+    utils3d_moge.torch.maps.pixel_coord_map
 
 @overload
 def screen_coord_map(*size: Union[int, Tuple[int, int]], top: float = 1.0, left: float = 0.0, bottom: float = 0.0, right: float = 1.0, dtype: torch_.dtype = torch_.float32, device: torch_.device = None) -> torch_.Tensor:
@@ -4645,7 +4645,7 @@ This is commonly used in graphics APIs like OpenGL.
 
 ## Returns
     (Tensor): shape (height, width, 2)"""
-    utils3d.torch.maps.screen_coord_map
+    utils3d_moge.torch.maps.screen_coord_map
 
 @overload
 def build_mesh_from_map(*maps: torch_.Tensor, mask: Optional[torch_.Tensor] = None, tri: bool = False) -> Tuple[torch_.Tensor, ...]:
@@ -4659,7 +4659,7 @@ def build_mesh_from_map(*maps: torch_.Tensor, mask: Optional[torch_.Tensor] = No
     faces (Tensor): faces connecting neighboring pixels. shape (T, 4) if tri is False, else (T, 3)
     *attributes (Tensor): vertex attributes in corresponding order with itorchut maps
     indices (Tensor, optional): indices of vertices in the original mesh"""
-    utils3d.torch.maps.build_mesh_from_map
+    utils3d_moge.torch.maps.build_mesh_from_map
 
 @overload
 def build_mesh_from_depth_map(depth: torch_.Tensor, *other_maps: torch_.Tensor, intrinsics: torch_.Tensor, extrinsics: Optional[torch_.Tensor] = None, atol: Optional[float] = None, rtol: Optional[float] = 0.05, tri: bool = False) -> Tuple[torch_.Tensor, ...]:
@@ -4681,7 +4681,7 @@ def build_mesh_from_depth_map(depth: torch_.Tensor, *other_maps: torch_.Tensor, 
     faces (Tensor): [T, 3] faces
     vertices (Tensor): [N, 3] vertices
     *other_attrs (Tensor): [N, C] vertex attributes"""
-    utils3d.torch.maps.build_mesh_from_depth_map
+    utils3d_moge.torch.maps.build_mesh_from_depth_map
 
 @overload
 def depth_map_edge(depth: torch_.Tensor, atol: float = None, rtol: float = None, ltol: float = None, kernel_size: int = 3, mask: torch_.Tensor = None) -> torch_.BoolTensor:
@@ -4695,7 +4695,7 @@ def depth_map_edge(depth: torch_.Tensor, atol: float = None, rtol: float = None,
 
 ## Returns
     edge (Tensor): shape (..., height, width) of dtype torch.bool"""
-    utils3d.torch.maps.depth_map_edge
+    utils3d_moge.torch.maps.depth_map_edge
 
 @overload
 def depth_map_aliasing(depth: torch_.Tensor, atol: float = None, rtol: float = None, kernel_size: int = 3, mask: torch_.Tensor = None) -> torch_.BoolTensor:
@@ -4707,7 +4707,7 @@ def depth_map_aliasing(depth: torch_.Tensor, atol: float = None, rtol: float = N
 
 ## Returns
     edge (Tensor): shape (..., height, width) of dtype torch.bool"""
-    utils3d.torch.maps.depth_map_aliasing
+    utils3d_moge.torch.maps.depth_map_aliasing
 
 @overload
 def point_map_to_normal_map(point: torch_.Tensor, mask: torch_.Tensor = None) -> torch_.Tensor:
@@ -4719,11 +4719,11 @@ def point_map_to_normal_map(point: torch_.Tensor, mask: torch_.Tensor = None) ->
 
 ## Returns
     normal (Tensor): shape (..., height, width, 3), normal map. """
-    utils3d.torch.maps.point_map_to_normal_map
+    utils3d_moge.torch.maps.point_map_to_normal_map
 
 @overload
 def depth_map_to_point_map(depth: torch_.Tensor, intrinsics: torch_.Tensor, extrinsics: torch_.Tensor = None):
-    utils3d.torch.maps.depth_map_to_point_map
+    utils3d_moge.torch.maps.depth_map_to_point_map
 
 @overload
 def depth_map_to_normal_map(depth: torch_.Tensor, intrinsics: torch_.Tensor, mask: torch_.Tensor = None) -> torch_.Tensor:
@@ -4734,7 +4734,7 @@ def depth_map_to_normal_map(depth: torch_.Tensor, intrinsics: torch_.Tensor, mas
     intrinsics (Tensor): shape (..., 3, 3), intrinsics matrix
 ## Returns
     normal (Tensor): shape (..., height, width, 3), normal map. """
-    utils3d.torch.maps.depth_map_to_normal_map
+    utils3d_moge.torch.maps.depth_map_to_normal_map
 
 @overload
 def chessboard(*size: Union[int, Tuple[int, int]], grid_size: int, color_a: torch_.Tensor, color_b: torch_.Tensor) -> torch_.Tensor:
@@ -4748,7 +4748,7 @@ def chessboard(*size: Union[int, Tuple[int, int]], grid_size: int, color_a: torc
 
 ## Returns
 - `image` (Tensor): shape (height, width, channels), chessboard image"""
-    utils3d.torch.maps.chessboard
+    utils3d_moge.torch.maps.chessboard
 
 @overload
 def bounding_rect_from_mask(mask: torch_.BoolTensor):
@@ -4759,7 +4759,7 @@ def bounding_rect_from_mask(mask: torch_.BoolTensor):
 
 ## Returns
     rect (Tensor): shape (..., 4), bounding rectangle (left, top, right, bottom)"""
-    utils3d.torch.maps.bounding_rect_from_mask
+    utils3d_moge.torch.maps.bounding_rect_from_mask
 
 @overload
 def masked_nearest_resize(*image: torch_.Tensor, mask: torch_.Tensor, size: Tuple[int, int], return_index: bool = False) -> Tuple[Unpack[Tuple[torch_.Tensor, ...]], torch_.Tensor, Tuple[torch_.Tensor, ...]]:
@@ -4780,7 +4780,7 @@ def masked_nearest_resize(*image: torch_.Tensor, mask: torch_.Tensor, size: Tupl
 - `*resized_image`: resized image(s) of shape `(..., H', W', C)`. or `(..., H', W')`
 - `resized_mask`: mask of the resized map of shape `(..., H', W')`
 - `nearest_indices`: tuple of shape `(..., H', W')`. The nearest neighbor indices of the resized map of each dimension."""
-    utils3d.torch.maps.masked_nearest_resize
+    utils3d_moge.torch.maps.masked_nearest_resize
 
 @overload
 def masked_area_resize(*image: torch_.Tensor, mask: torch_.Tensor, size: Tuple[int, int]) -> Tuple[Unpack[Tuple[torch_.Tensor, ...]], torch_.Tensor]:
@@ -4795,7 +4795,7 @@ def masked_area_resize(*image: torch_.Tensor, mask: torch_.Tensor, size: Tuple[i
 ### Returns
 - `*resized_image`: resized image(s) of shape `(..., H', W', C)`. or `(..., H', W')`
 - `resized_mask`: mask of the resized map of shape `(..., H', W')`"""
-    utils3d.torch.maps.masked_area_resize
+    utils3d_moge.torch.maps.masked_area_resize
 
 @overload
 def flood_fill(*image: torch_.Tensor, mask: torch_.Tensor, return_index: bool = False) -> torch_.Tensor:
@@ -4811,7 +4811,7 @@ Returns
 - `*filled_image` (Tensor): shape (..., height, width, [C]), flood filled map
 - `filled_indices` (Tuple[Tensor, ...], optional): tuple of shape (..., height, width). The nearest neighbor indices of each pixel in the original map.
     It satisfies `filled_image = image[filled_indices]`"""
-    utils3d.torch.maps.flood_fill
+    utils3d_moge.torch.maps.flood_fill
 
 @overload
 def perlin_noise(x: torch_.Tensor, seed: Optional[int] = None) -> torch_.Tensor:
@@ -4826,7 +4826,7 @@ Parameters
 Returns
 ----
 - `y` (Tensor): shape (*batch_shape, N_1, ..., N_D), Perlin noise value at the given coordinates and seed. Value range is approximately [-1, 1]"""
-    utils3d.torch.maps.perlin_noise
+    utils3d_moge.torch.maps.perlin_noise
 
 @overload
 def perlin_noise_map(size: Tuple[int, ...], frequency: Union[float, torch_.Tensor], seed: Optional[int] = None, dtype: Optional[torch_.dtype] = None, device: Optional[torch_.device] = None) -> torch_.Tensor:
@@ -4842,7 +4842,7 @@ Parameters
 Returns
 ----
 - `noise_map` (Tensor): shape (..., H, W), Perlin noise map. Value range is approximately [-1, 1]"""
-    utils3d.torch.maps.perlin_noise_map
+    utils3d_moge.torch.maps.perlin_noise_map
 
 @overload
 def fractal_perlin_noise_map(size: Tuple[int, ...], base_frequency: Union[float, torch_.Tensor], octaves: int = 4, lacunarity: float = 2.0, gain: float = 0.5, seed: Optional[int] = None, dtype: Optional[torch_.dtype] = None, device: Optional[torch_.device] = None) -> torch_.Tensor:
@@ -4861,15 +4861,15 @@ Parameters
 Returns
 ----
 - `noise_map` (Tensor): shape (..., H, W), fractal Perlin noise map. Value range is approximately [-1, 1]"""
-    utils3d.torch.maps.fractal_perlin_noise_map
+    utils3d_moge.torch.maps.fractal_perlin_noise_map
 
 @overload
 def RastContext(nvd_ctx: Union[nvdiffrast.torch.ops.RasterizeCudaContext, nvdiffrast.torch.ops.RasterizeGLContext] = None, *, backend: Literal['cuda', 'gl'] = 'cuda', device: Union[str, torch_.device] = None):
     """Create a rasterization context. Nothing but a wrapper of nvdiffrast.torch.RasterizeCudaContext or nvdiffrast.torch.RasterizeGLContext."""
-    utils3d.torch.rasterization.RastContext
+    utils3d_moge.torch.rasterization.RastContext
 
 @overload
-def rasterize_triangles(size: Tuple[int, int], *, vertices: torch_.Tensor, attributes: Optional[torch_.Tensor] = None, faces: torch_.Tensor, view: torch_.Tensor = None, projection: torch_.Tensor = None, extrinsics: torch_.Tensor = None, intrinsics: torch_.Tensor = None, near: float = 0.01, far: float = inf, return_image_derivatives: bool = False, return_depth: bool = False, return_interpolation: bool = False, antialiasing: bool = False, ctx: Optional[utils3d.torch.rasterization.RastContext] = None) -> Tuple[torch_.Tensor, torch_.Tensor, Optional[torch_.Tensor]]:
+def rasterize_triangles(size: Tuple[int, int], *, vertices: torch_.Tensor, attributes: Optional[torch_.Tensor] = None, faces: torch_.Tensor, view: torch_.Tensor = None, projection: torch_.Tensor = None, extrinsics: torch_.Tensor = None, intrinsics: torch_.Tensor = None, near: float = 0.01, far: float = inf, return_image_derivatives: bool = False, return_depth: bool = False, return_interpolation: bool = False, antialiasing: bool = False, ctx: Optional[utils3d_moge.torch.rasterization.RastContext] = None) -> Tuple[torch_.Tensor, torch_.Tensor, Optional[torch_.Tensor]]:
     """Rasterize triangles.
 
 Parameters
@@ -4887,7 +4887,7 @@ Parameters
     return_depth (bool, optional): whether to return depth map. Defaults to False.
     return_interpolation (bool, optional): whether to return triangle interpolation maps. Defaults to False.
     antialiasing (Union[bool, List[int]], optional): whether to perform antialiasing. Defaults to True. If a list of indices is provided, only those channels will be antialiased.
-    ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d.pt.RastContext().
+    ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d_moge.pt.RastContext().
 
 Returns
 ----
@@ -4898,10 +4898,10 @@ A dictionary containing:
     - mask: (torch.BoolTensor): (B, H, W) mask of valid pixels
     - interpolation_id: (Tensor): (B, H, W) triangle ID map. For empty pixels, the value is -1.
     - interpolation_uv: (Tensor): (B, H, W, 2) triangle UV (first two channels of barycentric coordinates)"""
-    utils3d.torch.rasterization.rasterize_triangles
+    utils3d_moge.torch.rasterization.rasterize_triangles
 
 @overload
-def rasterize_triangles_peeling(size: Tuple[int, int], *, vertices: torch_.Tensor, attributes: Optional[torch_.Tensor] = None, faces: torch_.Tensor, view: torch_.Tensor = None, projection: torch_.Tensor = None, extrinsics: torch_.Tensor = None, intrinsics: torch_.Tensor = None, near: float = 0.01, far: float = inf, return_image_derivatives: bool = False, return_depth: bool = False, return_interpolation: bool = False, antialiasing: bool = False, ctx: Optional[utils3d.torch.rasterization.RastContext] = None) -> Iterator[Iterator[Dict[str, torch_.Tensor]]]:
+def rasterize_triangles_peeling(size: Tuple[int, int], *, vertices: torch_.Tensor, attributes: Optional[torch_.Tensor] = None, faces: torch_.Tensor, view: torch_.Tensor = None, projection: torch_.Tensor = None, extrinsics: torch_.Tensor = None, intrinsics: torch_.Tensor = None, near: float = 0.01, far: float = inf, return_image_derivatives: bool = False, return_depth: bool = False, return_interpolation: bool = False, antialiasing: bool = False, ctx: Optional[utils3d_moge.torch.rasterization.RastContext] = None) -> Iterator[Iterator[Dict[str, torch_.Tensor]]]:
     """Rasterize a mesh with vertex attributes using depth peeling.
 
 Parameters
@@ -4919,7 +4919,7 @@ Parameters
     return_depth (bool, optional): whether to return depth map. Defaults to False.
     return_interpolation (bool, optional): whether to return triangle interpolation maps. Defaults to False.
     antialiasing (Union[bool, List[int]], optional): whether to perform antialiasing. Defaults to True. If a list of indices is provided, only those channels will be antialiased.
-    ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d.pt.RastContext().
+    ctx (RastContext): rasterization context. Defaults to the thread-local default context. If custom context is needed, provide one with utils3d_moge.pt.RastContext().
 
 Returns
 ----
@@ -4950,7 +4950,7 @@ for i, layer_output in enumerate(rasterize_triangles_peeling(
     if i >= 4:  # Stop after 5 layers at most
         break
 ```"""
-    utils3d.torch.rasterization.rasterize_triangles_peeling
+    utils3d_moge.torch.rasterization.rasterize_triangles_peeling
 
 @overload
 def sample_texture(texture: torch_.Tensor, uv: torch_.Tensor, uv_dr: torch_.Tensor) -> torch_.Tensor:
@@ -4963,7 +4963,7 @@ def sample_texture(texture: torch_.Tensor, uv: torch_.Tensor, uv_dr: torch_.Tens
     
 ## Returns
     Tensor: (B, H, W, C) interpolated texture"""
-    utils3d.torch.rasterization.sample_texture
+    utils3d_moge.torch.rasterization.sample_texture
 
 @overload
 def texture_composite(texture: torch_.Tensor, uv: List[torch_.Tensor], uv_da: List[torch_.Tensor], background: torch_.Tensor = None) -> Tuple[torch_.Tensor, torch_.Tensor]:
@@ -4979,5 +4979,5 @@ def texture_composite(texture: torch_.Tensor, uv: List[torch_.Tensor], uv_da: Li
 ## Returns
     image: (Tensor): (B, C, H, W) rendered image
     alpha: (Tensor): (B, H, W) alpha channel"""
-    utils3d.torch.rasterization.texture_composite
+    utils3d_moge.torch.rasterization.texture_composite
 

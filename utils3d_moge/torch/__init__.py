@@ -5,7 +5,7 @@ from ..helpers import lazy_import_all_from
 try:
     import torch
 except ImportError:
-    raise ImportError("Pytorch is not installed. Please install Pytorch to use the torch functions of utils3d.")
+    raise ImportError("Pytorch is not installed. Please install Pytorch to use the torch functions of utils3d_moge.")
 
 module_members = {}
 

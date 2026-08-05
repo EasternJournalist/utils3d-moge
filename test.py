@@ -1,5 +1,5 @@
-from utils3d.helpers import timeit
-import utils3d
+from utils3d_moge.helpers import timeit
+import utils3d_moge
 from tqdm import trange
 import numpy as np
 import time
@@ -13,7 +13,7 @@ test_file = "debug/dragon_poly.ply"
 
 
 def u3d_read_ply(file_path):
-    data = utils3d.np.read_ply(file_path)
+    data = utils3d_moge.np.read_ply(file_path)
     data['vertex']['x'] += 0  # dummy operation to prevent optimization
     return data
 
@@ -43,7 +43,7 @@ def meshio_read_ply(file_path):
 
 
 reader = {
-    'utils3d': u3d_read_ply,
+    'utils3d_moge': u3d_read_ply,
     # 'Open3D': o3d_read_ply,
     # 'Trimesh': trimesh_read_ply,
     # 'plyfile': plyfile_read_ply,
@@ -66,7 +66,7 @@ def meshio_write_ply(file_path, data):
 
 
 writer = {
-    'utils3d': utils3d.np.write_ply,
+    'utils3d_moge': utils3d_moge.np.write_ply,
     'Open3D': o3d_write_ply,
     'Trimesh': trimesh_write_ply,
     'plyfile': plyfile_write_ply,
